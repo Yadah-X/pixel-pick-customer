@@ -1870,7 +1870,11 @@ async function checkMyAccountStatus() {
   return true;
 }
 
-    const accountStatus = data?.[0]?.status || 'active';
+const accountStatus = data?.[0]?.status || 'active';
+
+const pauseReason =
+  data?.[0]?.pause_reason?.trim() ||
+  'Please contact our support team for assistance.';
 
    if (accountStatus !== 'paused') {
   return false;
