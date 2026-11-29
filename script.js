@@ -1889,8 +1889,14 @@ accountPauseHandling = true;
     stopIdleLogout();
 
     alert(
-      'Your Pixel Pick account has temporarily been paused. You cannot participate in competitions or make new entries while your account is paused. Please contact info@pixelpickcustomer.co.za for assistance.'
-    );
+  `Your account has temporarily been paused.
+
+Reason: ${pauseReason}
+
+You cannot participate in competitions or make new entries while your account is paused.
+
+For further assistance,Please contact Customer support.`
+);
 
     await supabaseClient.auth.signOut();
 
