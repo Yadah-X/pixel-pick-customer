@@ -2230,9 +2230,27 @@ scheduleIdleLogout();
         error
       );
 
-      showAccountMessage(
-        error.message || 'Could not complete the request.'
-      );
+      
+const errorCode = error.code || '';
+const errorMessage = (error.message || '').toLowerCase();
+
+if (
+  accountMode === 'signin' &&
+  (
+    errorCode === 'invalid_credentials' ||
+    errorCode === 'user_not_found' ||
+    errorMessage.includes('invalid login credentials')
+  )
+) {
+  showAccountMessage(
+    'We couldn’t sign you in. Please check your email address and password, or contact our support team for assistance.'
+  );
+} else {
+  showAccountMessage(
+    error.message || 'Could not complete the request.'
+  );
+}
+
 
     } finally {
       if (captchaUsed) {
