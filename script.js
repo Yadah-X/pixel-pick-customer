@@ -1919,9 +1919,9 @@ localStorage.removeItem(ACTIVITY_STORAGE_KEY);
     }
 
     setText(
-      'accountStatus',
-      'Your account is paused. Please contact info@pixelpickcustomer.co.za for assistance.'
-    );
+  'accountStatus',
+  `Your account is paused. Reason: ${pauseReason} For assistance, Please contact Customer Support.`
+);
 
     return true;
 
