@@ -509,10 +509,12 @@ function startIdleLogout(event) {
 }
 
 function wakeIdleLogout() {
-  if (!idleLogoutTimer || idleLogoutInProgress) return;
+  if (!idleLogoutSessionActive || idleLogoutInProgress) return;
 
-  clearTimeout(idleLogoutTimer);
-  idleLogoutTimer = null;
+  if (idleLogoutTimer) {
+    clearTimeout(idleLogoutTimer);
+    idleLogoutTimer = null;
+  }
 
   // Recheck immediately when the customer returns to the tab.
   void checkIdleLogout();
