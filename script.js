@@ -426,6 +426,7 @@ function scheduleIdleLogout() {
     idleLogoutTimer = null;
   }
 
+  if (!idleLogoutSessionActive) return;
   if (idleLogoutInProgress) return;
 
   const now = Date.now();
