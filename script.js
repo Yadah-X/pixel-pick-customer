@@ -409,12 +409,15 @@ function saveActivityTime(force = false) {
 }
 
 function stopIdleLogout() {
+  idleLogoutSessionActive = false;
+
   if (idleLogoutTimer) {
     clearTimeout(idleLogoutTimer);
     idleLogoutTimer = null;
   }
 
-  idleLogoutInProgress = false;
+  lastActivityAt = 0;
+  lastActivitySavedAt = 0;
 }
 
 function scheduleIdleLogout() {
