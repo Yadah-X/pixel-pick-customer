@@ -416,6 +416,7 @@ function stopIdleLogout() {
     idleLogoutTimer = null;
   }
 
+  idleLogoutInProgress = false;
   lastActivityAt = 0;
   lastActivitySavedAt = 0;
 }
