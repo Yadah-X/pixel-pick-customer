@@ -437,13 +437,11 @@ function scheduleIdleLogout() {
 
   const checkoutExpiry = getPayFastCheckoutExpiryTime();
 
-  let delay = Math.max(idleRemaining, 0);
+    let delay = Math.max(idleRemaining, 0);
 
-  // If checkout protection is active, check again
-  // when either inactivity expires or checkout protection ends.
+  // Keep the session protected until PayFast checkout expires.
   if (checkoutExpiry !== null) {
-    const checkoutRemaining = checkoutExpiry - now;
-    delay = Math.min(delay, checkoutRemaining);
+    delay = Math.max(checkoutExpiry - now, 0);
   }
 
   idleLogoutTimer = setTimeout(
