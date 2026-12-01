@@ -4126,11 +4126,11 @@ if (
   );
 
   alert(
-    'Email address verified successfully!\n\n' +
-    'Your email address has been confirmed. ' +
-    'You can now sign in to your account ' +
-    'and participate in competitions.'
-  );
+  'Email address verified successfully!\n\n' +
+  'Your email address has been confirmed and your ' +
+  'account is ready. You are now signed in. ' +
+  'Enjoy participating in our competitions!'
+);
 }
 
     if (session?.user) {
