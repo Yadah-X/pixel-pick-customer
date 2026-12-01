@@ -455,6 +455,7 @@ function scheduleIdleLogout() {
 async function checkIdleLogout() {
   idleLogoutTimer = null;
 
+  if (!idleLogoutSessionActive) return;
   if (idleLogoutInProgress) return;
 
   // Keep checking while PayFast checkout protection is active.
@@ -481,7 +482,6 @@ async function checkIdleLogout() {
     idleLogoutInProgress = false;
   }
 }
-
 
 function startIdleLogout(event) {
   idleLogoutSessionActive = true;
