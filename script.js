@@ -514,11 +514,12 @@ function setupInactivityLogout() {
     document.addEventListener(
       eventName,
       () => {
-        if (idleLogoutInProgress) return;
-        if (isPayFastCheckoutInProgress()) return;
+  if (!idleLogoutSessionActive) return;
+  if (idleLogoutInProgress) return;
+  if (isPayFastCheckoutInProgress()) return;
 
-        saveActivityTime();
-      },
+  saveActivityTime();
+},
       { passive: true }
     );
   });
