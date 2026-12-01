@@ -4109,6 +4109,36 @@ supabaseClient.auth.onAuthStateChange(
       showPasswordRecoveryScreen();
       return;
     }
+     // Show a message after successful email verification.
+const emailVerificationReturn =
+  new URLSearchParams(window.location.search)
+    .get('email-verified') === 'true';
+
+if (
+  emailVerificationReturn &&
+  session?.user?.email_confirmed_at
+) {
+  const currentUrl = new URL(window.location.href);
+
+  // Remove the verification marker so the message
+  // does not appear again on a later visit.
+  currentUrl.searchParams.delete('email-verified');
+
+  window.history.replaceState(
+    {},
+    document.title,
+    currentUrl.pathname +
+      currentUrl.search +
+      currentUrl.hash
+  );
+
+  alert(
+    'Email address verified successfully!\n\n' +
+    'Your email address has been confirmed. ' +
+    'You can now sign in to your account ' +
+    'and participate in competitions.'
+  );
+}
 
     if (session?.user) {
   queueMicrotask(async () => {
