@@ -2165,7 +2165,7 @@ element('accountForm')?.addEventListener(
             email,
             password,
             options: {
-              emailRedirectTo: SITE_URL,
+              emailRedirectTo: `${SITE_URL}/?email-verified=true`,
               data: signupMetadata,
               captchaToken
             }
