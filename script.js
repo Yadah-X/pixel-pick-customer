@@ -4090,6 +4090,13 @@ setupPasswordRecovery();
 supabaseClient.auth.onAuthStateChange(
   (event, session) => {
     updateAccountInterface(session);
+     if (event === 'USER_UPDATED' && session?.user?.email_confirmed_at) {
+  alert(
+    'Email address verified successfully!\n\n' +
+    'Your email address has been confirmed. ' +
+    'You can now sign in to your account and participate in competitions.'
+  );
+}
 
     const recoveryLink =
       new URLSearchParams(window.location.search)
