@@ -477,19 +477,31 @@ async function checkIdleLogout() {
   }
 }
 
+
 function startIdleLogout(event) {
+  idleLogoutSessionActive = true;
+
+  // A fresh sign-in starts a new inactivity period.
   if (event === 'SIGNED_IN') {
     saveActivityTime(true);
     return;
   }
 
-  if (!localStorage.getItem(ACTIVITY_STORAGE_KEY)) {
+  // Restore the previous activity time when an existing
+  // session is recovered after reopening the website.
+  const storedActivity =
+    localStorage.getItem(ACTIVITY_STORAGE_KEY);
+
+  if (!storedActivity) {
     saveActivityTime(true);
     return;
   }
 
   lastActivityAt = getLastActivityTime();
-  scheduleIdleLogout();
+
+  // Immediately check whether the customer has already
+  // exceeded the 15-minute inactivity limit.
+  void checkIdleLogout();
 }
 
 function wakeIdleLogout() {
