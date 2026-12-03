@@ -2435,6 +2435,63 @@ async function loadMyHistory() {
       alert(
         `Late Payment Approved!\n\n${approvalMessage}${referenceMessage}`
       );
+           // Notify the customer about normal approvals and rejections.
+    const paymentDecisions = Array.isArray(result.payment_decisions)
+      ? result.payment_decisions
+      : [];
+
+    // Keep only the latest decision for each payment order.
+    const latestDecisions = new Map();
+
+    paymentDecisions.forEach(decision => {
+      if (
+        decision?.payment_order_id &&
+        !latestDecisions.has(decision.payment_order_id)
+      ) {
+        latestDecisions.set(decision.payment_order_id, decision);
+      }
+    });
+
+    const newPaymentDecisions = [...latestDecisions.values()]
+      .filter(decision => {
+        const notificationKey =
+          `pixelPickPaymentDecisionNotified_${decision.payment_order_id}`;
+
+        return localStorage.getItem(notificationKey) !== 'shown';
+      });
+
+    if (newPaymentDecisions.length > 0) {
+      const messages = newPaymentDecisions.map(decision => {
+        const reference = decision.payment_reference
+          ? `Reference: ${decision.payment_reference}`
+          : 'Payment reference unavailable';
+
+        if (decision.action === 'approved') {
+          return `PAYMENT CONFIRMED\n${reference}\nYour payment has been verified and your competition entry is confirmed.`;
+        }
+
+        if (decision.action === 'rejected') {
+          const reason = decision.rejection_reason
+            ? `\nReason: ${decision.rejection_reason}`
+            : '';
+
+          return `PAYMENT NOT CONFIRMED\n${reference}${reason}\nYour payment was not approved. Please contact Pixel Pick Support if you need assistance.`;
+        }
+
+        return null;
+      }).filter(Boolean);
+
+      newPaymentDecisions.forEach(decision => {
+        localStorage.setItem(
+          `pixelPickPaymentDecisionNotified_${decision.payment_order_id}`,
+          'shown'
+        );
+      });
+
+      if (messages.length > 0) {
+        alert(messages.join('\n\n--------------------\n\n'));
+      }
+    }
     }
     history.replaceChildren();
 
