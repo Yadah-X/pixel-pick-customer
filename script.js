@@ -26,6 +26,9 @@ const CREATE_PAYMENT_ORDER_URL =
 const CREATE_BANK_TRANSFER_ORDER_URL =
   `${SUPABASE_URL}/functions/v1/create-bank-transfer-order`;
 
+const CHECK_BANK_TRANSFER_STATUS_URL =
+  `${SUPABASE_URL}/functions/v1/check-bank-transfer-status`;
+
 const ACCOUNT_HISTORY_URL =
   `${SUPABASE_URL}/functions/v1/my-account-history`;
 
