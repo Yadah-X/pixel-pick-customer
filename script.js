@@ -3870,7 +3870,7 @@ startBankTransferStatusChecks(order.id);
 
     if (bankButton) {
       bankButton.disabled = false;
-      bankButton.textContent = 'Continue to FNB Bank Transfer';
+      bankButton.textContent = 'Checkout';
     }
 
   } finally {
