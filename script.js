@@ -3893,6 +3893,7 @@ function stopBankTransferStatusChecks() {
   }
 }
 
+
 async function checkBankTransferStatus(orderId) {
   try {
     const result = await callEdgeFunction(
@@ -3908,17 +3909,32 @@ async function checkBankTransferStatus(orderId) {
 
     const order = result.order;
 
+    // PAYMENT APPROVED
     if (order.status === 'paid') {
       stopBankTransferStatusChecks();
 
-      setText(
-        'bankCheckoutStatus',
-        'Payment Confirmed! Your competition entry is now active.'
-      );
+      if (order.late_approved === true) {
+        setText(
+          'bankCheckoutStatus',
+          'Late Payment Approved! Your competition entry is confirmed.'
+        );
 
-      alert(
-        'Payment Confirmed! Your competition entry is now active. You can play your competition from your account.'
-      );
+        alert(
+          'Late Payment Approved!\n\n' +
+          'Your payment has been verified and your competition entry is now confirmed. Thank you!'
+        );
+
+      } else {
+        setText(
+          'bankCheckoutStatus',
+          'Payment Confirmed! Your competition entry is now active.'
+        );
+
+        alert(
+          'Payment Confirmed!\n\n' +
+          'Your competition entry is now active. You can play your competition from your account.'
+        );
+      }
 
       gameElement('bankTransferCheckoutPage')
         ?.classList.add('hidden');
@@ -3930,40 +3946,54 @@ async function checkBankTransferStatus(orderId) {
       return;
     }
 
+    // PAYMENT REJECTED
     if (
       order.status === 'failed' ||
       order.status === 'cancelled'
     ) {
       stopBankTransferStatusChecks();
 
-      const message = order.rejection_reason
-        ? `Payment Not Confirmed: ${order.rejection_reason}`
-        : 'Payment Not Confirmed. Please contact Pixel Pick support if you believe you have paid.';
+      const reason = order.rejection_reason
+        ? `\n\nReason: ${order.rejection_reason}`
+        : '';
+
+      const message =
+        'Payment Not Confirmed.' + reason +
+        '\n\nYour competition entry has not been activated. Please contact Pixel Pick support if you believe you have paid.';
 
       setText('gamePaymentMessage', message);
       setText('bankCheckoutStatus', message);
 
-      setGameStatus('Payment Not Confirmed.');
+      alert(message);
+
+      gameElement('bankTransferCheckoutPage')
+        ?.classList.add('hidden');
+
+      closeCompetitionGame();
+
+      window.location.hash = '#home';
 
       return;
     }
 
+    // CHECKOUT EXPIRED
     if (order.status === 'expired') {
       stopBankTransferStatusChecks();
 
-      setText(
-        'gamePaymentMessage',
-        'Checkout Expired. Your payment period has ended.'
-      );
+      const message =
+        'Checkout Expired.\n\nYour payment period has ended. Please return to the competitions page to start a new attempt.';
 
-      setText(
-        'bankCheckoutStatus',
-        'Checkout Expired. Your payment period has ended.'
-      );
+      setText('gamePaymentMessage', message);
+      setText('bankCheckoutStatus', message);
 
-      setGameStatus(
-        'Your checkout has expired. Please start a new attempt.'
-      );
+      alert(message);
+
+      gameElement('bankTransferCheckoutPage')
+        ?.classList.add('hidden');
+
+      closeCompetitionGame();
+
+      window.location.hash = '#home';
     }
 
   } catch (error) {
