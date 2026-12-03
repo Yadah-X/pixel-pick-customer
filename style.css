@@ -1340,12 +1340,16 @@ footer {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 26px;
-  height: 26px;
-  background: #ffffff;
-  color: #25D366;
-  border-radius: 50%;
-  font-size: 20px;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+}
+
+.whatsapp-icon svg {
+  display: block;
+  width: 28px;
+  height: 28px;
+  fill: #ffffff;
 }
 
 @media (max-width: 600px) {
