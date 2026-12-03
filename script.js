@@ -3834,7 +3834,7 @@ async function beginBankTransferPayment() {
     setGameStatus(
       'Awaiting Payment Confirmation. Your entry is not confirmed yet.'
     );
-
+    startBankTransferStatusChecks(order.id);
   } catch (error) {
     console.error(
       'Could not create FNB bank transfer order:',
