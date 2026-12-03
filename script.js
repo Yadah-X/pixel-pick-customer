@@ -3897,9 +3897,17 @@ async function checkBankTransferStatus(orderId) {
     if (order.status === 'paid') {
       stopBankTransferStatusChecks();
 
+      setText(
+        'bankCheckoutStatus',
+        'Payment Confirmed! Your competition entry is now active.'
+      );
+
       alert(
         'Payment Confirmed! Your competition entry is now active. You can play your competition from your account.'
       );
+
+      gameElement('bankTransferCheckoutPage')
+        ?.classList.add('hidden');
 
       closeCompetitionGame();
 
@@ -3914,12 +3922,12 @@ async function checkBankTransferStatus(orderId) {
     ) {
       stopBankTransferStatusChecks();
 
-      setText(
-        'gamePaymentMessage',
-        order.rejection_reason
-          ? `Payment Not Confirmed: ${order.rejection_reason}`
-          : 'Payment Not Confirmed. Please contact Pixel Pick support if you believe you have paid.'
-      );
+      const message = order.rejection_reason
+        ? `Payment Not Confirmed: ${order.rejection_reason}`
+        : 'Payment Not Confirmed. Please contact Pixel Pick support if you believe you have paid.';
+
+      setText('gamePaymentMessage', message);
+      setText('bankCheckoutStatus', message);
 
       setGameStatus('Payment Not Confirmed.');
 
@@ -3931,6 +3939,11 @@ async function checkBankTransferStatus(orderId) {
 
       setText(
         'gamePaymentMessage',
+        'Checkout Expired. Your payment period has ended.'
+      );
+
+      setText(
+        'bankCheckoutStatus',
         'Checkout Expired. Your payment period has ended.'
       );
 
