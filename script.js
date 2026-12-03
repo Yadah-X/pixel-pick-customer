@@ -3586,6 +3586,16 @@ function startPaymentCountdown() {
       if (payButton) payButton.disabled = true;
       if (bankTransferButton) bankTransferButton.disabled = true;
 
+      setText(
+        'bankCheckoutStatus',
+        'Checkout Expired. Your payment period has ended.'
+      );
+
+      setText(
+        'gamePaymentMessage',
+        'Checkout Expired. Your payment period has ended.'
+      );
+
       clearGameCountdown();
 
       setGameStatus(
