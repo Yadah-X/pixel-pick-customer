@@ -3861,6 +3861,94 @@ async function beginBankTransferPayment() {
 }
 
 /* =========================================================
+   AUTOMATIC FNB PAYMENT STATUS CHECKING
+   ========================================================= */
+
+function stopBankTransferStatusChecks() {
+  if (bankTransferStatusInterval !== null) {
+    clearInterval(bankTransferStatusInterval);
+    bankTransferStatusInterval = null;
+  }
+}
+
+async function checkBankTransferStatus(orderId) {
+  try {
+    const result = await callEdgeFunction(
+      CHECK_BANK_TRANSFER_STATUS_URL,
+      { order_id: orderId }
+    );
+
+    if (!result.ok || !result.order) {
+      throw new Error(
+        result.error || 'Could not check payment status.'
+      );
+    }
+
+    const order = result.order;
+
+    if (order.status === 'paid') {
+      stopBankTransferStatusChecks();
+
+      alert(
+        'Payment Confirmed! Your competition entry is now active. You can play your competition from your account.'
+      );
+
+      closeCompetitionGame();
+
+      window.location.hash = '#home';
+
+      return;
+    }
+
+    if (
+      order.status === 'failed' ||
+      order.status === 'cancelled'
+    ) {
+      stopBankTransferStatusChecks();
+
+      setText(
+        'gamePaymentMessage',
+        order.rejection_reason
+          ? `Payment Not Confirmed: ${order.rejection_reason}`
+          : 'Payment Not Confirmed. Please contact Pixel Pick support if you believe you have paid.'
+      );
+
+      setGameStatus('Payment Not Confirmed.');
+
+      return;
+    }
+
+    if (order.status === 'expired') {
+      stopBankTransferStatusChecks();
+
+      setText(
+        'gamePaymentMessage',
+        'Checkout Expired. Your payment period has ended.'
+      );
+
+      setGameStatus(
+        'Your checkout has expired. Please start a new attempt.'
+      );
+    }
+
+  } catch (error) {
+    console.error(
+      'Payment-status check failed:',
+      error.message
+    );
+  }
+}
+
+function startBankTransferStatusChecks(orderId) {
+  stopBankTransferStatusChecks();
+
+  checkBankTransferStatus(orderId);
+
+  bankTransferStatusInterval = setInterval(() => {
+    checkBankTransferStatus(orderId);
+  }, 5000);
+}
+/* =========================================================
    PAYFAST SANDBOX CHECKOUT
    ========================================================= */
 
