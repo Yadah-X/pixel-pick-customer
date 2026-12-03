@@ -2649,6 +2649,7 @@ function closeCompetitionGame() {
   gameElement('competitionGame')?.classList.add('hidden');
 
   clearGameCountdown();
+     stopBankTransferStatusChecks();
    // Keep the pending checkout protection active after closing the game.
 scheduleIdleLogout();
 
