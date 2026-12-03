@@ -3822,6 +3822,8 @@ async function beginBankTransferPayment() {
       new Date(order.expires_at).toLocaleString('en-ZA');
 
     instructions.classList.remove('hidden');
+     gameElement('bankTransferCheckoutPage')
+  ?.classList.remove('hidden');
 
     if (bankButton) {
       bankButton.classList.add('hidden');
