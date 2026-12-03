@@ -2398,7 +2398,44 @@ async function loadMyHistory() {
         'The account history service is not ready yet.'
       );
     }
+    // Notify the customer about late-approved payments.
+    const lateApprovals = Array.isArray(result.late_approvals)
+      ? result.late_approvals
+      : [];
 
+    const newLateApprovals = lateApprovals.filter(order => {
+      if (!order?.id) return false;
+
+      const notificationKey =
+        `pixelPickLateApprovalNotified_${order.id}`;
+
+      return localStorage.getItem(notificationKey) !== 'shown';
+    });
+
+    if (newLateApprovals.length > 0) {
+      const references = newLateApprovals
+        .map(order => order.payment_reference)
+        .filter(Boolean);
+
+      const referenceMessage = references.length > 0
+        ? `\nPayment Reference(s): ${references.join(', ')}`
+        : '';
+
+      const approvalMessage = newLateApprovals.length === 1
+        ? 'Your late payment has been verified and your competition entry is now confirmed.'
+        : `${newLateApprovals.length} late payments have been verified and your competition entries are now confirmed.`;
+
+      newLateApprovals.forEach(order => {
+        localStorage.setItem(
+          `pixelPickLateApprovalNotified_${order.id}`,
+          'shown'
+        );
+      });
+
+      alert(
+        `Late Payment Approved!\n\n${approvalMessage}${referenceMessage}`
+      );
+    }
     history.replaceChildren();
 
     if (result.items.length === 0) {
