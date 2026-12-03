@@ -3623,6 +3623,240 @@ function startPaymentCountdown() {
 }
 
 /* =========================================================
+   FNB BANK TRANSFER CHECKOUT
+   ========================================================= */
+
+async function beginBankTransferPayment() {
+  if (gamePaymentBusy) return;
+
+  const policyCheckbox =
+    gameElement('checkoutPolicyAccepted');
+
+  const policyMessage =
+    gameElement('checkoutPolicyMessage');
+
+  const bankButton =
+    gameElement('gameBankTransferButton');
+
+  const instructions =
+    gameElement('bankTransferInstructions');
+
+  if (!policyCheckbox || !policyCheckbox.checked) {
+    if (policyMessage) {
+      policyMessage.textContent =
+        'Please accept the Terms and Conditions and Refund Policy before continuing.';
+    }
+
+    policyCheckbox?.focus();
+    return;
+  }
+
+  if (policyMessage) {
+    policyMessage.textContent = '';
+  }
+
+  if (!activeGameEntryId || !activeGameAttempt?.id) {
+    setGameStatus(
+      'Your saved entry details are missing. Please reopen the competition.'
+    );
+    return;
+  }
+
+  if (!activeGameNeedsPayment) {
+    setGameStatus(
+      'This entry does not require another payment.'
+    );
+    return;
+  }
+
+  const deadline = new Date(
+    activeGameAttempt.payment_expires_at || ''
+  ).getTime();
+
+  if (!Number.isFinite(deadline) || deadline <= Date.now()) {
+    setGameStatus(
+      'Your payment window has expired. Please start a new attempt.'
+    );
+    return;
+  }
+
+  gamePaymentBusy = true;
+
+  if (bankButton) {
+    bankButton.disabled = true;
+    bankButton.textContent = 'Preparing bank transfer…';
+  }
+
+  setGameStatus('Preparing your FNB bank transfer details…');
+
+  setText(
+    'gamePaymentMessage',
+    'Creating your secure payment reference…'
+  );
+
+  try {
+    const result = await callEdgeFunction(
+      CREATE_BANK_TRANSFER_ORDER_URL,
+      {
+        entry_id: activeGameEntryId,
+        attempt_id: activeGameAttempt.id,
+        policy_accepted: true
+      }
+    );
+
+    if (
+      !result.ok ||
+      !result.order ||
+      !result.bank ||
+      !/^PP[A-Z0-9]{7}$/.test(
+        result.order.payment_reference || ''
+      )
+    ) {
+      throw new Error(
+        'The bank transfer details could not be prepared. Please try again.'
+      );
+    }
+
+    const order = result.order;
+    const bank = result.bank;
+
+    const amount = new Intl.NumberFormat('en-ZA', {
+      style: 'currency',
+      currency: 'ZAR'
+    }).format(Number(order.amount_cents) / 100);
+
+    if (!instructions) {
+      throw new Error(
+        'The bank transfer instructions panel could not be found.'
+      );
+    }
+
+    instructions.innerHTML = `
+      <h3>FNB Bank Transfer Details</h3>
+
+      <p><strong>Competition:</strong>
+        <span id="bankCompetitionName"></span>
+      </p>
+
+      <p><strong>Amount to pay:</strong>
+        <span id="bankPaymentAmount"></span>
+      </p>
+
+      <p><strong>Payment Reference:</strong>
+        <span id="bankPaymentReference"></span>
+      </p>
+
+      <p><strong>Bank:</strong>
+        <span id="bankName"></span>
+      </p>
+
+      <p><strong>Account Holder:</strong>
+        <span id="bankAccountHolder"></span>
+      </p>
+
+      <p><strong>Account Type:</strong>
+        <span id="bankAccountType"></span>
+      </p>
+
+      <p><strong>Account Number:</strong>
+        <span id="bankAccountNumber"></span>
+      </p>
+
+      <p><strong>Branch Code:</strong>
+        <span id="bankBranchCode"></span>
+      </p>
+
+      <p><strong>SWIFT Code:</strong>
+        <span id="bankSwiftCode"></span>
+      </p>
+
+      <p><strong>Payment Deadline:</strong>
+        <span id="bankPaymentDeadline"></span>
+      </p>
+
+      <p>
+        Please use the exact payment reference shown above
+        when making your EFT.
+      </p>
+
+      <p>
+        Your entry will only be confirmed after Pixel Pick
+        verifies that the funds have been received.
+        A payment screenshot alone does not confirm payment.
+      </p>
+    `;
+
+    instructions.querySelector('#bankCompetitionName').textContent =
+      order.competition_name || '';
+
+    instructions.querySelector('#bankPaymentAmount').textContent =
+      amount;
+
+    instructions.querySelector('#bankPaymentReference').textContent =
+      order.payment_reference;
+
+    instructions.querySelector('#bankName').textContent =
+      bank.name || '';
+
+    instructions.querySelector('#bankAccountHolder').textContent =
+      bank.account_holder || '';
+
+    instructions.querySelector('#bankAccountType').textContent =
+      bank.account_type || '';
+
+    instructions.querySelector('#bankAccountNumber').textContent =
+      bank.account_number || '';
+
+    instructions.querySelector('#bankBranchCode').textContent =
+      bank.branch_code || '';
+
+    instructions.querySelector('#bankSwiftCode').textContent =
+      bank.swift_code || '';
+
+    instructions.querySelector('#bankPaymentDeadline').textContent =
+      new Date(order.expires_at).toLocaleString('en-ZA');
+
+    instructions.classList.remove('hidden');
+
+    if (bankButton) {
+      bankButton.classList.add('hidden');
+    }
+
+    setText(
+      'gamePaymentMessage',
+      'Your bank transfer order has been created. Please make your payment using the details above.'
+    );
+
+    setGameStatus(
+      'Awaiting Payment Confirmation. Your entry is not confirmed yet.'
+    );
+
+  } catch (error) {
+    console.error(
+      'Could not create FNB bank transfer order:',
+      error
+    );
+
+    setGameStatus(
+      error.message || 'Could not prepare bank transfer details.'
+    );
+
+    setText(
+      'gamePaymentMessage',
+      error.message || 'Please try again.'
+    );
+
+    if (bankButton) {
+      bankButton.disabled = false;
+      bankButton.textContent = 'Continue to FNB Bank Transfer';
+    }
+
+  } finally {
+    gamePaymentBusy = false;
+  }
+}
+
+/* =========================================================
    PAYFAST SANDBOX CHECKOUT
    ========================================================= */
 
