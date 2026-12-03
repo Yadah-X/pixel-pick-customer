@@ -3535,10 +3535,14 @@ async function submitGameAnswer(
   }
 }
 
+
 function startPaymentCountdown() {
   clearGameCountdown();
 
-  const timerNode = gameElement('bankCheckoutTimerText');
+  const timerNodes = [
+    gameElement('gamePaymentTimerText'),
+    gameElement('bankCheckoutTimerText')
+  ].filter(Boolean);
 
   const payButton =
     gameElement('gamePayButton');
@@ -3547,10 +3551,10 @@ function startPaymentCountdown() {
     gameElement('gameBankTransferButton');
 
   if (!activeGameAttempt?.payment_expires_at) {
-    if (timerNode) {
-      timerNode.textContent =
+    timerNodes.forEach((node) => {
+      node.textContent =
         'Payment deadline could not be loaded. Please reopen the competition.';
-    }
+    });
 
     if (payButton) payButton.disabled = true;
     if (bankTransferButton) bankTransferButton.disabled = true;
@@ -3563,10 +3567,9 @@ function startPaymentCountdown() {
   ).getTime();
 
   if (!Number.isFinite(deadline)) {
-    if (timerNode) {
-      timerNode.textContent =
-        'Payment deadline unavailable.';
-    }
+    timerNodes.forEach((node) => {
+      node.textContent = 'Payment deadline unavailable.';
+    });
 
     if (payButton) payButton.disabled = true;
     if (bankTransferButton) bankTransferButton.disabled = true;
@@ -3578,10 +3581,10 @@ function startPaymentCountdown() {
     const remaining = deadline - Date.now();
 
     if (remaining <= 0) {
-      if (timerNode) {
-        timerNode.textContent =
+      timerNodes.forEach((node) => {
+        node.textContent =
           'Your payment window has expired.';
-      }
+      });
 
       if (payButton) payButton.disabled = true;
       if (bankTransferButton) bankTransferButton.disabled = true;
@@ -3614,10 +3617,12 @@ function startPaymentCountdown() {
     const seconds =
       totalSeconds % 60;
 
-    if (timerNode) {
-      timerNode.textContent =
-        `Time remaining to pay: ${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
-    }
+    const displayTime =
+      `Time remaining to pay: ${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+
+    timerNodes.forEach((node) => {
+      node.textContent = displayTime;
+    });
 
     if (payButton) {
       payButton.disabled = gamePaymentBusy;
