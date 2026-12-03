@@ -3701,7 +3701,7 @@ async function beginBankTransferPayment() {
     bankButton.textContent = 'Preparing bank transfer…';
   }
 
-  setGameStatus('Preparing your FNB bank transfer details…');
+  setGameStatus('Preparing Checkout…');
 
   setText(
     'gamePaymentMessage',
