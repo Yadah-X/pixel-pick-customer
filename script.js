@@ -3746,7 +3746,7 @@ async function beginBankTransferPayment() {
     }
 
     instructions.innerHTML = `
-      <h3>FNB Bank Transfer Details</h3>
+      <h3>Checkout</h3>
 
       <p><strong>Competition:</strong>
         <span id="bankCompetitionName"></span>
