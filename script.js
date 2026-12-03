@@ -23,6 +23,9 @@ const VERIFY_CHALLENGE_URL =
 const CREATE_PAYMENT_ORDER_URL =
   `${SUPABASE_URL}/functions/v1/create-payment-order`;
 
+const CREATE_BANK_TRANSFER_ORDER_URL =
+  `${SUPABASE_URL}/functions/v1/create-bank-transfer-order`;
+
 const ACCOUNT_HISTORY_URL =
   `${SUPABASE_URL}/functions/v1/my-account-history`;
 
