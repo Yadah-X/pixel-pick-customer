@@ -4140,7 +4140,7 @@ gameElement('bankCheckoutBackButton')
 
     if (bankButton) {
       bankButton.classList.remove('hidden');
-      bankButton.textContent = 'View Bank Transfer Details';
+      bankButton.textContent = 'View Payment Page';
     }
   });
 
