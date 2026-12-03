@@ -3773,6 +3773,8 @@ const orderResult = await callEdgeFunction(
 
 gameElement('gamePayButton')
   ?.addEventListener('click', beginGamePayment);
+gameElement('gameBankTransferButton')
+  ?.addEventListener('click', beginBankTransferPayment);
 
 gameElement('gameCloseButton')
   ?.addEventListener('click', closeCompetitionGame);
