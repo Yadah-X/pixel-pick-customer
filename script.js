@@ -3539,6 +3539,9 @@ function startPaymentCountdown() {
   const payButton =
     gameElement('gamePayButton');
 
+  const bankTransferButton =
+    gameElement('gameBankTransferButton');
+
   if (!activeGameAttempt?.payment_expires_at) {
     if (timerNode) {
       timerNode.textContent =
@@ -3546,6 +3549,7 @@ function startPaymentCountdown() {
     }
 
     if (payButton) payButton.disabled = true;
+    if (bankTransferButton) bankTransferButton.disabled = true;
 
     return;
   }
@@ -3561,6 +3565,7 @@ function startPaymentCountdown() {
     }
 
     if (payButton) payButton.disabled = true;
+    if (bankTransferButton) bankTransferButton.disabled = true;
 
     return;
   }
@@ -3574,9 +3579,8 @@ function startPaymentCountdown() {
           'Your payment window has expired.';
       }
 
-      if (payButton) {
-        payButton.disabled = true;
-      }
+      if (payButton) payButton.disabled = true;
+      if (bankTransferButton) bankTransferButton.disabled = true;
 
       clearGameCountdown();
 
@@ -3603,6 +3607,10 @@ function startPaymentCountdown() {
 
     if (payButton) {
       payButton.disabled = gamePaymentBusy;
+    }
+
+    if (bankTransferButton) {
+      bankTransferButton.disabled = gamePaymentBusy;
     }
   }
 
