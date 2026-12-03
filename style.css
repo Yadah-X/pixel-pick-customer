@@ -1194,3 +1194,41 @@ footer {
   color: #B96B00;
   font-size: 17px;
 }
+
+/* =========================================================
+   FNB BANK TRANSFER INSTRUCTIONS
+   ========================================================= */
+
+.bank-transfer-instructions {
+  margin-top: 20px;
+  padding: 20px;
+  background: #15151c;
+  border: 1px solid var(--accent);
+  border-radius: 14px;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.bank-transfer-instructions h3 {
+  color: var(--accent);
+  margin-top: 0;
+  margin-bottom: 18px;
+}
+
+.bank-transfer-instructions p {
+  padding: 9px 12px;
+  margin: 8px 0;
+  background: var(--card-light);
+  border-radius: 8px;
+  color: var(--text);
+}
+
+.bank-transfer-instructions p strong {
+  color: var(--accent);
+}
+
+.bank-transfer-instructions p:last-child {
+  background: rgba(184, 255, 59, 0.08);
+  border: 1px solid rgba(184, 255, 59, 0.2);
+  line-height: 1.6;
+}
