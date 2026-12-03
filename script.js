@@ -3538,8 +3538,7 @@ async function submitGameAnswer(
 function startPaymentCountdown() {
   clearGameCountdown();
 
-  const timerNode =
-    gameElement('gamePaymentTimerText');
+  const timerNode = gameElement('bankCheckoutTimerText');
 
   const payButton =
     gameElement('gamePayButton');
