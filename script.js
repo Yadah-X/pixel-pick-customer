@@ -72,6 +72,7 @@ let activeReferralRewardRedeemed = false;
 let gameSubmitting = false;
 let gamePaymentBusy = false;
 let gameCountdownInterval = null;
+let bankTransferStatusInterval = null;
 
 let idleLogoutTimer = null;
 let lastActivityAt = 0;
