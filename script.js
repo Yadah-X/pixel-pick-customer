@@ -3796,7 +3796,6 @@ async function beginBankTransferPayment() {
       <p>
         Your entry will only be confirmed after Pixel Pick
         verifies that the funds have been received.
-        A payment screenshot alone does not confirm payment.
       </p>
     `;
 
@@ -3855,12 +3854,12 @@ setText(
 startBankTransferStatusChecks(order.id);
   } catch (error) {
     console.error(
-      'Could not create FNB bank transfer order:',
+      'Could not create Checkout order:',
       error
     );
 
     setGameStatus(
-      error.message || 'Could not prepare bank transfer details.'
+      error.message || 'Could not prepare Checkout.'
     );
 
     setText(
