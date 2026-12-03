@@ -4104,6 +4104,18 @@ gameElement('gamePayButton')
   ?.addEventListener('click', beginGamePayment);
 gameElement('gameBankTransferButton')
   ?.addEventListener('click', beginBankTransferPayment);
+gameElement('bankCheckoutBackButton')
+  ?.addEventListener('click', () => {
+    gameElement('bankTransferCheckoutPage')
+      ?.classList.add('hidden');
+
+    const bankButton = gameElement('gameBankTransferButton');
+
+    if (bankButton) {
+      bankButton.classList.remove('hidden');
+      bankButton.textContent = 'View Bank Transfer Details';
+    }
+  });
 
 gameElement('gameCloseButton')
   ?.addEventListener('click', closeCompetitionGame);
