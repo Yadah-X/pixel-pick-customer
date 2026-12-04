@@ -1542,3 +1542,57 @@ footer {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+/* COMPACT MOBILE COMPETITION CARDS */
+
+@media (max-width: 650px) {
+  .competition-card-image {
+    height: 85px;
+  }
+
+  .competition-card-content {
+    padding: 8px;
+    gap: 5px;
+  }
+
+  .competition-card-status {
+    padding: 3px 7px;
+    font-size: 9px;
+  }
+
+  .competition-card-title {
+    font-size: 12px;
+    line-height: 1.25;
+  }
+
+  .competition-card-description {
+    font-size: 10px;
+    line-height: 1.3;
+    min-height: 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .competition-card-footer {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5px;
+    padding-top: 5px;
+  }
+
+  .competition-card-price strong {
+    font-size: 13px;
+  }
+
+  .competition-card-price span {
+    font-size: 9px;
+  }
+
+  .competition-card-button {
+    width: auto;
+    padding: 8px 6px;
+    font-size: 10px;
+  }
+}
