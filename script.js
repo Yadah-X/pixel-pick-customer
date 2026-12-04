@@ -638,23 +638,21 @@ function setupMenu() {
    Competitions page: every open competition.
    ========================================================= */
 
+
 function createCompetitionCard(competition) {
   const card = document.createElement('article');
-  card.className = 'card';
+  card.className = 'competition-card';
 
+  // Competition image
   const visual = document.createElement('div');
-  visual.className = 'visual';
+  visual.className = 'competition-card-image';
 
   if (competition.product_image_url) {
     const image = document.createElement('img');
 
     image.src = competition.product_image_url;
     image.alt = `Image of ${competition.name}`;
-
-    image.style.width = '100%';
-    image.style.height = '100%';
-    image.style.objectFit = 'contain';
-    image.style.display = 'block';
+    image.loading = 'lazy';
 
     image.addEventListener('error', () => {
       visual.replaceChildren();
@@ -668,32 +666,45 @@ function createCompetitionCard(competition) {
     visual.setAttribute('aria-hidden', 'true');
   }
 
-  const pad = document.createElement('div');
-  pad.className = 'pad';
+  // Competition information
+  const content = document.createElement('div');
+  content.className = 'competition-card-content';
 
   const pill = document.createElement('span');
-  pill.className = 'pill';
-  pill.textContent = 'OPEN COMPETITION';
+  pill.className = 'competition-card-status';
+  pill.textContent = 'OPEN';
 
   const title = document.createElement('h3');
+  title.className = 'competition-card-title';
   title.textContent = competition.name;
 
   const description = document.createElement('p');
+  description.className = 'competition-card-description';
   description.textContent =
     competition.prize_description ||
     'See the competition rules for details.';
 
-  const row = document.createElement('div');
-  row.className = 'row';
+  // Entry price and button
+  const footer = document.createElement('div');
+  footer.className = 'competition-card-footer';
 
-  const price = document.createElement('b');
-  price.textContent = formatRand(
+  const price = document.createElement('div');
+  price.className = 'competition-card-price';
+
+  const priceAmount = document.createElement('strong');
+  priceAmount.textContent = formatRand(
     competition.entry_price_cents
   );
 
+  const priceLabel = document.createElement('span');
+  priceLabel.textContent = 'per entry';
+
+  price.append(priceAmount, priceLabel);
+
   const button = document.createElement('button');
   button.type = 'button';
-  button.textContent = 'Enter';
+  button.className = 'competition-card-button';
+  button.textContent = 'Enter Competition';
 
   button.addEventListener('click', () => {
     startCompetitionGame(
@@ -703,13 +714,12 @@ function createCompetitionCard(competition) {
     );
   });
 
-  row.append(price, button);
-  pad.append(pill, title, description, row);
-  card.append(visual, pad);
+  footer.append(price, button);
+  content.append(pill, title, description, footer);
+  card.append(visual, content);
 
   return card;
 }
-
 
 async function loadCompetitions() {
   const grid = element('competitionGrid');
