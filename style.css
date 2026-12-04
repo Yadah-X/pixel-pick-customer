@@ -1502,3 +1502,43 @@ footer {
     font-size: 11px;
   }
 }
+/* COMPETITION CARD VISIBILITY AND LAYOUT FIX */
+
+#competitionGrid,
+#featuredCompetitionGrid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.competition-card {
+  color: #222222;
+}
+
+.competition-card-title {
+  color: #222222 !important;
+}
+
+.competition-card-description {
+  color: #666666 !important;
+  display: block;
+  min-height: 36px;
+}
+
+.competition-card-price strong {
+  color: #222222 !important;
+}
+
+.competition-card-price span {
+  color: #666666 !important;
+}
+
+.competition-card-button {
+  background: #a6ff00;
+  color: #111111;
+}
+
+@media (max-width: 650px) {
+  #competitionGrid,
+  #featuredCompetitionGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
