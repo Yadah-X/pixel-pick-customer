@@ -1596,3 +1596,66 @@ footer {
     font-size: 10px;
   }
 }
+/* =========================================================
+   COMPETITION SEARCH AND FILTERS
+   ========================================================= */
+
+.competition-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 20px 0 24px;
+  align-items: center;
+}
+
+.competition-search {
+  flex: 1 1 100%;
+}
+
+.competition-search input,
+.competition-price-filters input,
+.competition-sort select {
+  width: 100%;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid #d7dce2;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #222222;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+.competition-price-filters {
+  display: flex;
+  flex: 1 1 260px;
+  gap: 10px;
+}
+
+.competition-sort {
+  flex: 1 1 220px;
+}
+
+.competition-filters button {
+  padding: 12px 18px;
+  border-radius: 9px;
+  cursor: pointer;
+}
+
+@media (max-width: 520px) {
+  .competition-filters {
+    gap: 9px;
+  }
+
+  .competition-price-filters {
+    flex-basis: 100%;
+  }
+
+  .competition-sort {
+    flex-basis: 100%;
+  }
+
+  .competition-filters button {
+    width: 100%;
+  }
+}
