@@ -786,7 +786,42 @@ function filterCompetitions() {
     grid.appendChild(createCompetitionCard(competition));
   });
 }
+/* =========================================================
+   COMPETITION FILTER EVENT LISTENERS
+   ========================================================= */
 
+function setupCompetitionFilterListeners() {
+  const search = element('competitionSearch');
+  const minPrice = element('competitionMinPrice');
+  const maxPrice = element('competitionMaxPrice');
+  const sort = element('competitionSort');
+  const clearButton = element('clearCompetitionFilters');
+
+  [search, minPrice, maxPrice].forEach(input => {
+    if (input && input.dataset.filterBound !== 'true') {
+      input.addEventListener('input', filterCompetitions);
+      input.dataset.filterBound = 'true';
+    }
+  });
+
+  if (sort && sort.dataset.filterBound !== 'true') {
+    sort.addEventListener('change', filterCompetitions);
+    sort.dataset.filterBound = 'true';
+  }
+
+  if (clearButton && clearButton.dataset.filterBound !== 'true') {
+    clearButton.addEventListener('click', () => {
+      if (search) search.value = '';
+      if (minPrice) minPrice.value = '';
+      if (maxPrice) maxPrice.value = '';
+      if (sort) sort.value = 'newest';
+
+      filterCompetitions();
+    });
+
+    clearButton.dataset.filterBound = 'true';
+  }
+}
 async function loadCompetitions() {
   const grid = element('competitionGrid');
   const featuredGrid = element('featuredCompetitionGrid');
