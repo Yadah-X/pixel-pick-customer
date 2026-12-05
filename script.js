@@ -902,6 +902,8 @@ async function loadCompetitions() {
     // Keep the referral competition dropdown populated
     // with every open competition, not only featured ones.
     populateReferralCompetitionSelect(allCompetitions);
+     setupCompetitionFilterListeners();
+     filterCompetitions();
 
   } catch (error) {
     console.error('Could not load competitions:', error);
