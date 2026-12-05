@@ -754,7 +754,7 @@ async function loadCompetitions() {
 
     if (error) throw error;
 
-    const allCompetitions = data || [];
+    allCompetitions = data || [];
 
     // Every open competition appears on the Competitions page.
     if (grid) {
