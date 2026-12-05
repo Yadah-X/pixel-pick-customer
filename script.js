@@ -721,6 +721,71 @@ function createCompetitionCard(competition) {
 
   return card;
 }
+/* =========================================================
+   COMPETITION SEARCH, PRICE FILTERS AND SORTING
+   ========================================================= */
+
+function filterCompetitions() {
+  const searchTerm = (
+    element('competitionSearch')?.value || ''
+  ).trim().toLowerCase();
+
+  const minValue = element('competitionMinPrice')?.value;
+  const maxValue = element('competitionMaxPrice')?.value;
+  const sortOrder = element('competitionSort')?.value || 'newest';
+
+  const minPrice = minValue === '' || minValue === undefined
+    ? null : Number(minValue);
+
+  const maxPrice = maxValue === '' || maxValue === undefined
+    ? null : Number(maxValue);
+
+  const grid = element('competitionGrid');
+
+  if (!grid) return;
+
+  let filtered = allCompetitions.filter(competition => {
+    const name = (competition.name || '').toLowerCase();
+    const price = Number(competition.entry_price_cents || 0) / 100;
+
+    return (
+      name.includes(searchTerm) &&
+      (minPrice === null || price >= minPrice) &&
+      (maxPrice === null || price <= maxPrice)
+    );
+  });
+
+  if (sortOrder === 'price-low') {
+    filtered.sort((a, b) =>
+      Number(a.entry_price_cents) - Number(b.entry_price_cents)
+    );
+  } else if (sortOrder === 'price-high') {
+    filtered.sort((a, b) =>
+      Number(b.entry_price_cents) - Number(a.entry_price_cents)
+    );
+  } else if (sortOrder === 'name') {
+    filtered.sort((a, b) =>
+      (a.name || '').localeCompare(b.name || '')
+    );
+  } else {
+    filtered.sort((a, b) =>
+      new Date(b.created_at) - new Date(a.created_at)
+    );
+  }
+
+  grid.replaceChildren();
+
+  if (filtered.length === 0) {
+    grid.appendChild(
+      makeParagraph('No competitions match your filters.')
+    );
+    return;
+  }
+
+  filtered.forEach(competition => {
+    grid.appendChild(createCompetitionCard(competition));
+  });
+}
 
 async function loadCompetitions() {
   const grid = element('competitionGrid');
