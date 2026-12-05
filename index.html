@@ -108,6 +108,57 @@
     <section id="competitions" class="section page-hidden">
       <p class="eyebrow">AVAILABLE COMPETITIONS</p>
       <h2>All competitions</h2>
+      <!-- COMPETITION SEARCH AND FILTERS -->
+<div class="competition-filters">
+
+  <div class="competition-search">
+    <input
+      type="search"
+      id="competitionSearch"
+      placeholder="Search competitions..."
+      aria-label="Search competitions by name"
+    >
+  </div>
+
+  <div class="competition-price-filters">
+    <input
+      type="number"
+      id="competitionMinPrice"
+      placeholder="Min price (R)"
+      min="0"
+      step="0.01"
+      aria-label="Minimum entry price"
+    >
+
+    <input
+      type="number"
+      id="competitionMaxPrice"
+      placeholder="Max price (R)"
+      min="0"
+      step="0.01"
+      aria-label="Maximum entry price"
+    >
+  </div>
+
+  <div class="competition-sort">
+    <select id="competitionSort" aria-label="Sort competitions">
+      <option value="newest">Newest first</option>
+      <option value="price-low">Cheapest to most expensive</option>
+      <option value="price-high">Most expensive to cheapest</option>
+      <option value="name">Competition name (A–Z)</option>
+    </select>
+  </div>
+
+  <button
+    type="button"
+    id="clearCompetitionFilters"
+    class="outline"
+  >
+    Clear Filters
+  </button>
+
+</div>
+<!-- END COMPETITION SEARCH AND FILTERS -->
 
       <div class="grid" id="competitionGrid" aria-live="polite">
         <p>Loading competitions...</p>
