@@ -81,6 +81,7 @@ let idleLogoutInProgress = false;
 let idleLogoutSessionActive = false;
 let accountPauseHandling = false;
 
+let allCompetitions = [];
 let selectedCompetitionId = null;
 let selectedCompetitionName = 'Competition';
 let activeChallengeId = null;
