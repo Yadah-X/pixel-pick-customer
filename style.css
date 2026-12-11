@@ -2371,3 +2371,45 @@ footer {
     padding: 12px 5px;
   }
 }
+
+/* =========================================
+   PIXEL PICK - HERO IMAGE ALIGNMENT FIX
+   ========================================= */
+
+.pixel-hero {
+  align-items: center;
+}
+
+.pixel-hero .hero-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+}
+
+.pixel-hero .hero-image-frame {
+  width: 100%;
+  max-width: 680px;
+  height: 380px;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 22px;
+}
+
+.pixel-hero .hero-image-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+@media (max-width: 768px) {
+  .pixel-hero .hero-visual {
+    min-height: auto;
+  }
+
+  .pixel-hero .hero-image-frame {
+    height: 280px;
+  }
+}
