@@ -2476,3 +2476,8 @@ footer {
 #homeFeaturedCompetitions p {
   color: #d0d8cc;
 }
+/* REVEAL GADGET BACKGROUND BEHIND HERO */
+
+#homePage .pixel-hero {
+  background: transparent !important;
+}
