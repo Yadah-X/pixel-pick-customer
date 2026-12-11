@@ -2427,3 +2427,22 @@ footer {
 .pixel-hero .hero-image-frame img {
   transform: none !important;
 }
+
+/* CLICKABLE HERO WIN LABEL */
+
+.pixel-hero a.hero-floating-label {
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.pixel-hero a.hero-floating-label:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 28px rgba(184, 255, 59, 0.22);
+}
+
+.pixel-hero a.hero-floating-label:focus-visible {
+  outline: 2px solid #B8FF3B;
+  outline-offset: 5px;
+}
