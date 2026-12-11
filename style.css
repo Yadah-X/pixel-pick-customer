@@ -2446,3 +2446,20 @@ footer {
   outline: 2px solid #B8FF3B;
   outline-offset: 5px;
 }
+/* =========================================
+   PIXEL PICK - HOMEPAGE GADGET BACKGROUND
+   ========================================= */
+
+#homePage {
+  background-image:
+    linear-gradient(
+      rgba(8, 14, 10, 0.88),
+      rgba(8, 14, 10, 0.88)
+    ),
+    url("pixel-pick-gadgets.jpg");
+
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
