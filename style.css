@@ -2453,8 +2453,8 @@ footer {
 #homePage {
   background-image:
     linear-gradient(
-      rgba(8, 14, 10, 0.88),
-      rgba(8, 14, 10, 0.88)
+      rgba(8, 14, 10, 0.40),
+       rgba(8, 14, 10, 0.40)
     ),
     url("pixel-pick-gadgets.jpg");
 
