@@ -2523,3 +2523,28 @@ footer {
     padding: 12px;
   }
 }
+/* HERO CARD AND BUTTON SIDE BY SIDE */
+
+.pixel-hero .hero-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  flex-wrap: nowrap;
+}
+
+.pixel-hero .hero-actions .hero-floating-label {
+  position: static !important;
+  flex: 0 0 auto;
+  margin: 0;
+}
+
+.pixel-hero .hero-actions .cta {
+  flex: 0 0 auto;
+}
+
+@media (max-width: 600px) {
+  .pixel-hero .hero-actions {
+    gap: 8px;
+  }
+}
