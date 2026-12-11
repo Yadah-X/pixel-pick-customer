@@ -1874,3 +1874,104 @@ footer {
     width: 90%;
   }
 }
+
+/* =========================================
+   PIXEL PICK — HOMEPAGE HOW TO PLAY
+========================================= */
+
+.home-how-to-play {
+  background: linear-gradient(180deg, #141a18 0%, #101014 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.home-how-to-play .section-heading {
+  max-width: 760px;
+}
+
+.home-how-to-play .section-heading h2 {
+  color: #ffffff;
+}
+
+.how-to-play-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin: 30px 0;
+}
+
+.how-to-play-step {
+  position: relative;
+  padding: 26px;
+  background: linear-gradient(145deg, #202a25, #191b22);
+  border: 1px solid rgba(184, 255, 59, 0.25);
+  border-radius: 18px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.how-to-play-step:hover {
+  transform: translateY(-5px);
+  border-color: #b8ff3b;
+}
+
+.how-to-play-step:last-child {
+  grid-column: 1 / -1;
+}
+
+.step-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 14px;
+  border-radius: 14px;
+  background: #b8ff3b;
+  color: #101014;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.how-to-play-step h3 {
+  color: #ffffff;
+  margin: 4px 0 12px;
+}
+
+.how-to-play-step p,
+.how-to-play-step li {
+  color: #c4ccc7;
+  line-height: 1.7;
+}
+
+.how-to-play-step ul,
+.how-to-play-step ol {
+  padding-left: 22px;
+}
+
+.how-to-play-step li {
+  margin: 7px 0;
+}
+
+.how-to-play-step strong {
+  color: #ffffff;
+}
+
+.home-how-to-play > .cta {
+  margin-top: 10px;
+}
+
+@media (max-width: 700px) {
+  .how-to-play-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .how-to-play-step {
+    padding: 21px;
+  }
+
+  .how-to-play-step:last-child {
+    grid-column: auto;
+  }
+}
