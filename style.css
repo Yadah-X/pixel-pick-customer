@@ -1975,3 +1975,243 @@ footer {
     grid-column: auto;
   }
 }
+
+/* =========================================
+   PIXEL PICK — PREMIUM GADGET HERO
+========================================= */
+
+.pixel-hero {
+  position: relative;
+  isolation: isolate;
+  min-height: 590px;
+  padding: 85px 7%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 55px;
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      ellipse at 80% 45%,
+      rgba(184, 255, 59, 0.20),
+      transparent 42%
+    ),
+    radial-gradient(
+      circle at 10% 10%,
+      rgba(37, 112, 86, 0.35),
+      transparent 35%
+    ),
+    linear-gradient(120deg, #101b17 0%, #11121a 55%, #171d18 100%);
+}
+
+.pixel-hero::before {
+  content: "";
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  border: 1px solid rgba(184, 255, 59, 0.15);
+  border-radius: 50%;
+  right: 8%;
+  top: 12%;
+  z-index: -1;
+}
+
+.pixel-hero .hero-copy {
+  position: relative;
+  z-index: 2;
+}
+
+.pixel-hero .eyebrow {
+  color: #b8ff3b;
+}
+
+.pixel-hero h1 {
+  color: #ffffff;
+  font-size: clamp(3rem, 6vw, 5.8rem);
+  font-weight: 900;
+  line-height: 1.02;
+  letter-spacing: -3px;
+  margin: 18px 0;
+}
+
+.pixel-hero h1 span {
+  color: #b8ff3b;
+  text-shadow: 0 0 30px rgba(184, 255, 59, 0.22);
+}
+
+.pixel-hero .lead {
+  max-width: 500px;
+  color: #d0d7d2;
+  font-size: 1.12rem;
+  line-height: 1.8;
+}
+
+.hero-actions {
+  margin: 28px 0 22px;
+}
+
+.pixel-hero .cta {
+  padding: 15px 26px;
+  border-radius: 10px;
+  box-shadow: 0 8px 28px rgba(184, 255, 59, 0.18);
+}
+
+.hero-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  color: #d6e4d9;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.hero-highlights span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hero-visual {
+  position: relative;
+  min-width: 0;
+  padding: 15px;
+}
+
+.hero-image-frame {
+  position: relative;
+  z-index: 1;
+  height: 420px;
+  overflow: hidden;
+  border-radius: 28px;
+  border: 1px solid rgba(184, 255, 59, 0.35);
+  background: #202b24;
+  box-shadow:
+    0 25px 70px rgba(0, 0, 0, 0.55),
+    0 0 45px rgba(184, 255, 59, 0.12);
+  transform: rotate(2deg);
+}
+
+.hero-image-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-floating-label {
+  position: absolute;
+  z-index: 3;
+  left: -5px;
+  bottom: 45px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 20px;
+  color: #ffffff;
+  background: rgba(24, 31, 27, 0.94);
+  border: 1px solid rgba(184, 255, 59, 0.45);
+  border-radius: 14px;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4);
+}
+
+.hero-label-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: #b8ff3b;
+  color: #111;
+  font-size: 1.4rem;
+}
+
+.hero-floating-label strong,
+.hero-floating-label small {
+  display: block;
+  margin: 0;
+}
+
+.hero-floating-label strong {
+  font-size: 0.78rem;
+  letter-spacing: 1px;
+}
+
+.hero-floating-label small {
+  color: #b8ff3b;
+  font-size: 0.75rem;
+  margin-top: 3px;
+}
+
+.hero-glow {
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  right: 0;
+  bottom: -35px;
+  border-radius: 50%;
+  background: rgba(184, 255, 59, 0.13);
+  filter: blur(65px);
+  pointer-events: none;
+}
+
+/* HERO — TABLET AND MOBILE */
+
+@media (max-width: 900px) {
+  .pixel-hero {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding: 60px 6%;
+  }
+
+  .pixel-hero .hero-copy {
+    max-width: 700px;
+  }
+
+  .hero-visual {
+    width: 100%;
+    max-width: 620px;
+    margin: 0 auto;
+  }
+
+  .hero-image-frame {
+    height: 360px;
+  }
+}
+
+@media (max-width: 600px) {
+  .pixel-hero {
+    padding: 45px 5%;
+    gap: 20px;
+  }
+
+  .pixel-hero h1 {
+    font-size: clamp(2.8rem, 12vw, 4rem);
+    letter-spacing: -2px;
+  }
+
+  .pixel-hero .lead {
+    font-size: 1rem;
+  }
+
+  .hero-highlights {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .hero-visual {
+    padding: 8px;
+  }
+
+  .hero-image-frame {
+    height: 280px;
+    border-radius: 20px;
+  }
+
+  .hero-floating-label {
+    left: -2px;
+    bottom: 25px;
+    padding: 10px 13px;
+  }
+}
