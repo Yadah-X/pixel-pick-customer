@@ -2481,3 +2481,29 @@ footer {
 #homePage .pixel-hero {
   background: transparent !important;
 }
+/* =========================================
+   PIXEL PICK - FULL HOMEPAGE BACKGROUND
+   ========================================= */
+
+#homePage #homeHero,
+#homePage #homeFeaturedCompetitions,
+#homePage #homeHowToPlay,
+#homePage .pixel-benefits {
+  background-color: transparent !important;
+}
+
+/* Keep competition cards clearly visible */
+
+#featuredCompetitionGrid .card {
+  background: #ffffff;
+}
+
+/* Keep benefits text readable */
+
+#homePage .pixel-benefits .benefit-item h3 {
+  color: #ffffff;
+}
+
+#homePage .pixel-benefits .benefit-item p {
+  color: #d0d8cc;
+}
