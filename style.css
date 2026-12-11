@@ -2466,7 +2466,7 @@ footer {
 /* SHOW GADGET BACKGROUND BEHIND FEATURED COMPETITIONS */
 
 #homeFeaturedCompetitions {
-  background: rgba(8, 14, 10, 0.78);
+  background: rgba(8, 14, 10, 0.35);
 }
 
 #homeFeaturedCompetitions h2 {
