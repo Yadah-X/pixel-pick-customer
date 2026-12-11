@@ -2463,3 +2463,16 @@ footer {
   background-repeat: no-repeat;
   background-attachment: fixed;
 }
+/* SHOW GADGET BACKGROUND BEHIND FEATURED COMPETITIONS */
+
+#homeFeaturedCompetitions {
+  background: rgba(8, 14, 10, 0.78);
+}
+
+#homeFeaturedCompetitions h2 {
+  color: #ffffff;
+}
+
+#homeFeaturedCompetitions p {
+  color: #d0d8cc;
+}
