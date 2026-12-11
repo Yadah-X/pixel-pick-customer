@@ -2507,3 +2507,19 @@ footer {
 #homePage .pixel-benefits .benefit-item p {
   color: #d0d8cc;
 }
+/* RESTORE PIXEL PICK ORIGINAL BRANDING AND MOBILE GRID */
+
+#homeFeaturedCompetitions > .eyebrow {
+  color: #B8FF3B !important;
+}
+
+@media (max-width: 600px) {
+  #featuredCompetitionGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px;
+  }
+
+  #featuredCompetitionGrid .pad {
+    padding: 12px;
+  }
+}
