@@ -2413,3 +2413,17 @@ footer {
     height: 280px;
   }
 }
+
+/* PIXEL PICK - STRAIGHTEN HERO GADGET DISPLAY */
+
+.pixel-hero .hero-image-frame {
+  transform: none !important;
+  rotate: none !important;
+  margin: 0 auto;
+  position: relative;
+  top: 0;
+}
+
+.pixel-hero .hero-image-frame img {
+  transform: none !important;
+}
