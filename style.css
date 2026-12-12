@@ -2605,3 +2605,55 @@ footer {
   }
 
 }
+
+/* PIXEL PICK - REFERRAL REWARD HISTORY */
+
+#referralRewardsList {
+  display: grid;
+  gap: 14px;
+  margin-top: 22px;
+  padding: 18px;
+  background: rgba(184, 255, 59, 0.06);
+  border: 1px solid rgba(184, 255, 59, 0.35);
+  border-radius: 16px;
+}
+
+#referralRewardsList .history-card {
+  padding: 20px;
+  background: #25252e;
+  border: 1px solid #41414d;
+  border-left: 4px solid #B8FF3B;
+  border-radius: 12px;
+}
+
+#referralRewardsList .history-card p {
+  margin: 8px 0;
+  line-height: 1.5;
+}
+
+#referralRewardsList .reward-status {
+  font-weight: 800;
+  text-transform: capitalize;
+}
+
+#referralRewardsList .reward-status-available {
+  color: #B8FF3B;
+}
+
+#referralRewardsList .reward-status-redeemed {
+  color: #65B9FF;
+}
+
+#referralRewardsList .reward-status-expired {
+  color: #FF7777;
+}
+
+@media (max-width: 600px) {
+  #referralRewardsList {
+    padding: 12px;
+  }
+
+  #referralRewardsList .history-card {
+    padding: 16px;
+  }
+}
