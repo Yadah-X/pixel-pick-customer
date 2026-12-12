@@ -1835,24 +1835,34 @@ async function loadMyReferralDashboard(user) {
           makeParagraph('You have not earned a referral reward yet.')
         );
       } else {
-        rewards.forEach((reward) => {
-          const item = document.createElement('article');
-          item.className = 'history-card';
+        
+rewards.forEach((reward) => {
+  const item = document.createElement('article');
+  item.className = 'history-card';
 
-          const status = document.createElement('p');
-          status.textContent =
-            `Reward status: ${reward.status || 'Unavailable'}`;
+  const isExpired =
+    reward.status === 'available' &&
+    reward.expires_at &&
+    new Date(reward.expires_at).getTime() <= Date.now();
 
-          const expiry = document.createElement('p');
-          expiry.textContent =
-            `Expires: ${formatDate(reward.expires_at)}`;
+  const displayStatus = isExpired
+    ? 'expired'
+    : (reward.status || 'Unavailable');
 
-          item.append(status, expiry);
-          rewardsList.appendChild(item);
-        });
-      }
-    }
+  const status = document.createElement('p');
+  status.className = `reward-status reward-status-${displayStatus.toLowerCase()}`;
+  status.textContent = `Reward status: ${displayStatus}`;
 
+  const expiry = document.createElement('p');
+  expiry.textContent = reward.expires_at
+    ? `${isExpired ? 'Expired' : 'Expires'}: ${formatDate(reward.expires_at)}`
+    : 'Expiry date unavailable';
+
+  item.append(status, expiry);
+  rewardsList.appendChild(item);
+});
+   }
+ }
     const rewardSelect = element('referralRewardSelect');
 
     if (rewardSelect) {
