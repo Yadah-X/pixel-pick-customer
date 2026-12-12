@@ -3031,3 +3031,84 @@ footer {
     min-height: 42px;
   }
 }
+
+/* =========================================================
+   PIXEL PICK — WINNERS PAGE
+   ========================================================= */
+
+#winners {
+  min-height: 450px;
+  padding-top: 35px;
+  padding-bottom: 50px;
+}
+
+#winners .section-heading {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+#winners .section-heading .eyebrow {
+  color: #B8FF3B;
+}
+
+#winners .section-heading h2 {
+  color: #ffffff;
+}
+
+#winners .section-heading p {
+  color: #b8b8c2;
+}
+
+.winners-empty-state {
+  max-width: 550px;
+  margin: 30px auto;
+  padding: 35px 22px;
+  text-align: center;
+  background: linear-gradient(145deg, #1c1c25, #252b1c);
+  border: 1px solid rgba(184, 255, 59, 0.35);
+  border-radius: 16px;
+}
+
+.winners-empty-icon {
+  width: 75px;
+  height: 75px;
+  margin: 0 auto 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(184, 255, 59, 0.12);
+  border-radius: 50%;
+  font-size: 38px;
+}
+
+.winners-empty-state h3 {
+  color: #ffffff;
+  font-size: 20px;
+  margin: 0 0 10px;
+}
+
+.winners-empty-state p {
+  color: #b8b8c2;
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+@media (max-width: 600px) {
+  #winners {
+    padding-top: 25px;
+  }
+
+  .winners-empty-state {
+    margin: 20px 5%;
+    padding: 28px 16px;
+  }
+
+  .winners-empty-state h3 {
+    font-size: 17px;
+  }
+
+  .winners-empty-state p {
+    font-size: 13px;
+  }
+}
