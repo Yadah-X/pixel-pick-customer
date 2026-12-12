@@ -4968,12 +4968,13 @@ function setupPageNavigation() {
     homePage.insertAdjacentElement('afterend', competitions);
   }
 
-  const pages = [
+    const pages = [
     'entries',
     'referral',
     'accountArea',
     'howToPlay',
-    'support'
+    'support',
+    'winners'
   ];
 
   const validPages = [
