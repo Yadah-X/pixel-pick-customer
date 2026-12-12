@@ -2885,3 +2885,40 @@ footer {
     object-fit: contain;
   }
 }
+/* PIXEL PICK — PREMIUM COMPETITION PRICE AND BUTTON */
+
+.competition-card-price strong {
+  font-size: 19px;
+  font-weight: 800;
+  color: #111111;
+}
+
+.competition-card-price span {
+  font-size: 10px;
+  color: #666666;
+}
+
+.competition-card-button {
+  background: #b8ff3b;
+  color: #111111;
+  font-weight: 800;
+  border: 1px solid #a3e62e;
+  border-radius: 9px;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.competition-card-button:hover {
+  background: #a5ed27;
+  transform: translateY(-1px);
+}
+
+@media (max-width: 650px) {
+  .competition-card-price strong {
+    font-size: 15px;
+  }
+
+  .competition-card-button {
+    min-height: 36px;
+    font-size: 11px;
+  }
+}
