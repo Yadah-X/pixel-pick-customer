@@ -2922,3 +2922,112 @@ footer {
     font-size: 11px;
   }
 }
+
+/* =========================================================
+   PIXEL PICK — PREVIOUS WINNERS HOMEPAGE BANNER
+   ========================================================= */
+
+.previous-winners-banner {
+  margin: 35px auto;
+  padding: 24px;
+  max-width: 1100px;
+  background: linear-gradient(120deg, #17171e, #252b1c);
+  border: 1px solid rgba(184, 255, 59, 0.45);
+  border-radius: 16px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+}
+
+.previous-winners-content {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.previous-winners-icon {
+  width: 65px;
+  height: 65px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(184, 255, 59, 0.12);
+  border: 1px solid rgba(184, 255, 59, 0.3);
+  border-radius: 14px;
+  font-size: 34px;
+}
+
+.previous-winners-text {
+  flex: 1;
+}
+
+.previous-winners-text .eyebrow {
+  color: #B8FF3B;
+  font-size: 10px;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+.previous-winners-text h2 {
+  color: #ffffff;
+  font-size: 23px;
+  margin: 5px 0;
+}
+
+.previous-winners-text p {
+  color: #b8b8c2;
+  font-size: 13px;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.previous-winners-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 18px;
+  background: #B8FF3B;
+  color: #111111;
+  border-radius: 9px;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 800;
+  white-space: nowrap;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.previous-winners-button:hover {
+  background: #a5ed27;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 600px) {
+  .previous-winners-banner {
+    margin: 25px 5%;
+    padding: 17px;
+  }
+
+  .previous-winners-content {
+    flex-direction: column;
+    text-align: center;
+    gap: 12px;
+  }
+
+  .previous-winners-icon {
+    width: 55px;
+    height: 55px;
+    font-size: 29px;
+  }
+
+  .previous-winners-text h2 {
+    font-size: 19px;
+  }
+
+  .previous-winners-text p {
+    font-size: 12px;
+  }
+
+  .previous-winners-button {
+    width: 100%;
+    min-height: 42px;
+  }
+}
