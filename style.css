@@ -3112,6 +3112,7 @@ footer {
   margin: 0;
 }
 
+
 @media (max-width: 600px) {
   #winners {
     padding-top: 25px;
@@ -3124,9 +3125,14 @@ footer {
 
   .winners-empty-state h3 {
     font-size: 17px;
+    line-height: 1.5;
+    max-width: 320px;
+    margin: 0 auto 12px;
   }
 
   .winners-empty-state p {
     font-size: 13px;
+    line-height: 1.6;
   }
 }
+
