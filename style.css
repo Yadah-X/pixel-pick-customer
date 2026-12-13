@@ -1963,19 +1963,37 @@ footer {
 
 @media (max-width: 700px) {
   .how-to-play-grid {
-    grid-template-columns: 1fr;
-    gap: 14px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
   }
 
   .how-to-play-step {
-    padding: 21px;
+    padding: 15px 12px;
+    border-radius: 14px;
   }
 
   .how-to-play-step:last-child {
-    grid-column: auto;
+    grid-column: 1 / -1;
+  }
+
+  .step-number {
+    width: 40px;
+    height: 40px;
+    margin-bottom: 10px;
+    font-size: 13px;
+  }
+
+  .how-to-play-step h3 {
+    font-size: 15px;
+    line-height: 1.35;
+    margin: 4px 0 8px;
+  }
+
+  .how-to-play-step p {
+    font-size: 12px;
+    line-height: 1.55;
   }
 }
-
 /* =========================================
    PIXEL PICK — PREMIUM GADGET HERO
 ========================================= */
