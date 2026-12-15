@@ -822,6 +822,98 @@ function setupCompetitionFilterListeners() {
     clearButton.dataset.filterBound = 'true';
   }
 }
+
+/* =========================================================
+   LOAD PUBLISHED WINNERS
+   ========================================================= */
+
+async function loadPublicWinners() {
+  const winnersContent = document.getElementById('winnersContent');
+
+  if (!winnersContent) return;
+
+  winnersContent.textContent = 'Loading winners...';
+
+  try {
+    const { data, error } = await supabaseClient.rpc(
+      'get_public_winners'
+    );
+
+    if (error) {
+      throw error;
+    }
+
+    winnersContent.replaceChildren();
+
+    if (!data || data.length === 0) {
+      const emptyState = document.createElement('div');
+      emptyState.className = 'winners-empty-state';
+
+      const icon = document.createElement('div');
+      icon.className = 'winners-empty-icon';
+      icon.textContent = '🏆';
+
+      const heading = document.createElement('h3');
+      heading.textContent = 'Winners announced on the 15th of every month!';
+
+      const message = document.createElement('p');
+      message.textContent =
+        'Our monthly winners will be announced here. Check back on the 15th to see who has won and which exciting prizes they have taken home.';
+
+      emptyState.append(icon, heading, message);
+      winnersContent.appendChild(emptyState);
+      return;
+    }
+
+    data.forEach((winner) => {
+      const card = document.createElement('article');
+      card.className = 'winner-card';
+
+      const heading = document.createElement('h3');
+      heading.textContent = [
+        winner.first_name,
+        winner.last_name
+      ].filter(Boolean).join(' ');
+
+      card.appendChild(heading);
+
+      const imageUrl =
+        winner.winner_image_url || winner.product_image_url;
+
+      if (imageUrl) {
+        const image = document.createElement('img');
+        image.src = imageUrl;
+        image.alt = `Photo of winner ${heading.textContent}`;
+        image.loading = 'lazy';
+        card.appendChild(image);
+      }
+
+      const competition = document.createElement('h4');
+      competition.textContent = winner.competition_name || '';
+      card.appendChild(competition);
+
+      const prize = document.createElement('p');
+      prize.textContent = winner.prize_description || '';
+      card.appendChild(prize);
+
+      if (winner.announcement_message) {
+        const announcement = document.createElement('p');
+        announcement.className = 'winner-announcement';
+        announcement.textContent = winner.announcement_message;
+        card.appendChild(announcement);
+      }
+
+      winnersContent.appendChild(card);
+    });
+
+  } catch (error) {
+    console.error('Could not load public winners:', error);
+
+    winnersContent.textContent =
+      'We could not load the winners at this time. Please try again later.';
+  }
+}
+
 async function loadCompetitions() {
   const grid = element('competitionGrid');
   const featuredGrid = element('featuredCompetitionGrid');
