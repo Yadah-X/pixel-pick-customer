@@ -866,10 +866,30 @@ async function loadPublicWinners() {
     }
 
     data.forEach((winner) => {
-      const card = document.createElement('article');
-      card.className = 'winner-card';
+     const card = document.createElement('article');
+card.className = 'winner-card';
 
-      const heading = document.createElement('h3');
+// Display the month and year the winner was published.
+if (winner.published_at) {
+  const publishedDate = new Date(winner.published_at);
+
+  if (!Number.isNaN(publishedDate.getTime())) {
+    const monthLabel = document.createElement('div');
+    monthLabel.className = 'winner-month';
+    monthLabel.textContent = publishedDate.toLocaleDateString(
+      'en-ZA',
+      {
+        month: 'long',
+        year: 'numeric',
+        timeZone: 'UTC'
+      }
+    ).toUpperCase();
+
+    card.appendChild(monthLabel);
+  }
+}
+
+const heading = document.createElement('h3');
       heading.textContent = [
         winner.first_name,
         winner.last_name
