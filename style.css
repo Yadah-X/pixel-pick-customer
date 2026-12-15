@@ -3136,3 +3136,84 @@ footer {
   }
 }
 
+/* =========================================================
+   PIXEL PICK — PUBLISHED WINNER CARDS
+   ========================================================= */
+
+#winnersContent {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 340px));
+  justify-content: center;
+  gap: 24px;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  box-sizing: border-box;
+}
+
+.winner-card {
+  overflow: hidden;
+  background: linear-gradient(145deg, #1c1c25, #252b1c);
+  border: 1px solid rgba(184, 255, 59, 0.35);
+  border-radius: 16px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+  padding: 22px;
+  color: #ffffff;
+}
+
+.winner-card img {
+  display: block;
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  border-radius: 11px;
+  margin-bottom: 18px;
+  background: #17171e;
+}
+
+.winner-card h3 {
+  color: #B8FF3B;
+  font-size: 20px;
+  margin: 0 0 12px;
+}
+
+.winner-card h4 {
+  color: #ffffff;
+  font-size: 16px;
+  margin: 0 0 10px;
+}
+
+.winner-card p {
+  color: #b8b8c2;
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0 0 12px;
+}
+
+.winner-card .winner-announcement {
+  color: #ffffff;
+  border-top: 1px solid rgba(184, 255, 59, 0.3);
+  padding-top: 14px;
+  margin-top: 14px;
+  font-style: italic;
+}
+
+@media (max-width: 600px) {
+  #winnersContent {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 10px 5%;
+    gap: 18px;
+  }
+
+  .winner-card {
+    padding: 18px;
+  }
+
+  .winner-card img {
+    height: 210px;
+  }
+}
+
+/* END PUBLISHED WINNER CARDS */
+
