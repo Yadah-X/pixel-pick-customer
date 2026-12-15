@@ -5011,7 +5011,12 @@ function setupPageNavigation() {
     if (page === 'referral') {
       loadCompetitions();
     }
-
+     
+     // Load published winners whenever the Winners page is opened.
+     if (page === 'winners') {
+        loadPublicWinners();
+     }
+     
     // Update the browser address.
     if (updateAddress) {
       const newHash = `#${page}`;
