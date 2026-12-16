@@ -1047,8 +1047,6 @@ async function loadCompetitions() {
    ACCOUNT MODAL AND PASSWORD RESET
    ========================================================= */
 
-
-
 async function openAccount() {
   try {
     const { data, error } =
@@ -1056,36 +1054,34 @@ async function openAccount() {
 
     if (error) throw error;
 
-    // If the customer is signed in, open My Account
-    // instead of displaying the login modal.
     if (data.session) {
       closeAccount();
       closeNavigationMenu();
 
       const accountSection = element('accountArea');
+      const personalDetailsPanel = element('personalDetailsPanel');
 
-      if (accountSection) {
-        accountSection.classList.remove('page-hidden');
+      if (!accountSection || !personalDetailsPanel) return;
 
-        window.location.hash = 'accountArea';
-           // Show Personal Details when Account Settings is clicked.
-  const personalDetailsPanel = element('personalDetailsPanel');
+      accountSection.classList.remove('page-hidden');
 
-if (personalDetailsPanel) {
-  personalDetailsPanel.classList.toggle('hidden');
-}
-
-        accountSection.scrollIntoView({
-          behavior: 'smooth',
-          block: 'start'
-        });
-      }
-
+      // Refresh account information before changing visibility.
       await refreshAccount();
+
+      // Toggle Account Settings open or closed.
+      personalDetailsPanel.classList.toggle('hidden');
+
+      window.location.hash = 'accountArea';
+
+      accountSection.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+      });
+
       return;
     }
 
-    // If signed out, display the normal login modal.
+    // Signed-out customers still get the normal login modal.
     accountModal?.classList.remove('hidden');
 
     await refreshAccount();
@@ -1103,6 +1099,7 @@ if (personalDetailsPanel) {
     console.error('Could not open account:', error);
 
     showAccountMessage(
+      error.message ||
       'Could not check your account. Please try again.'
     );
   }
