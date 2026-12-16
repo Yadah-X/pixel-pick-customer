@@ -3289,3 +3289,15 @@ footer {
     padding: 10px 14px;
   }
 }
+.footer-social-links a {
+  min-width: 44px;
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+}
+
+.footer-social-links svg {
+  width: 22px;
+  height: 22px;
+  display: block;
+}
