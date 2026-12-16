@@ -1048,19 +1048,59 @@ async function loadCompetitions() {
    ========================================================= */
 
 
-function openAccount() {
-  accountModal?.classList.remove('hidden');
 
-  refreshAccount();
+async function openAccount() {
+  try {
+    const { data, error } =
+      await supabaseClient.auth.getSession();
 
-  ensureTurnstileWidget().catch((error) => {
-    console.error('Turnstile could not be displayed:', error);
+    if (error) throw error;
+
+    // If the customer is signed in, open My Account
+    // instead of displaying the login modal.
+    if (data.session) {
+      closeAccount();
+      closeNavigationMenu();
+
+      const accountSection = element('accountArea');
+
+      if (accountSection) {
+        accountSection.classList.remove('page-hidden');
+
+        window.location.hash = 'accountArea';
+
+        accountSection.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start'
+        });
+      }
+
+      await refreshAccount();
+      return;
+    }
+
+    // If signed out, display the normal login modal.
+    accountModal?.classList.remove('hidden');
+
+    await refreshAccount();
+
+    ensureTurnstileWidget().catch((error) => {
+      console.error('Turnstile could not be displayed:', error);
+
+      showAccountMessage(
+        error.message ||
+        'Security verification could not load. Please refresh the page.'
+      );
+    });
+
+  } catch (error) {
+    console.error('Could not open account:', error);
+
     showAccountMessage(
-      error.message || 'Security verification could not load. Please refresh the page.'
+      'Could not check your account. Please try again.'
     );
-  });
+  }
 }
-
 
 function closeAccount() {
   accountModal?.classList.add('hidden');
