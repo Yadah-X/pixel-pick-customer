@@ -1105,6 +1105,53 @@ async function openAccount() {
   }
 }
 
+async function toggleAccountSettings() {
+  try {
+    const { data, error } =
+      await supabaseClient.auth.getSession();
+
+    if (error) throw error;
+
+    // If signed out, open the normal sign-in modal.
+    if (!data.session) {
+      await openAccount();
+      return;
+    }
+
+    closeAccount();
+    closeNavigationMenu();
+
+    const accountSection = element('accountArea');
+    const panel = element('personalDetailsPanel');
+
+    if (!accountSection || !panel) return;
+
+    // Show the My Account section.
+    accountSection.classList.remove('page-hidden');
+
+    // Open or close Account Settings immediately.
+    panel.classList.toggle('hidden');
+
+    window.location.hash = 'accountArea';
+
+    accountSection.scrollIntoView({
+      behavior: 'smooth',
+      block: 'start'
+    });
+
+    // Refresh account information in the background.
+    refreshAccount();
+
+  } catch (error) {
+    console.error('Could not open Account Settings:', error);
+
+    showAccountMessage(
+      error.message ||
+      'Could not open Account Settings. Please try again.'
+    );
+  }
+}
+
 function closeAccount() {
   accountModal?.classList.add('hidden');
 }
