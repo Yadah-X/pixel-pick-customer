@@ -3232,3 +3232,60 @@ footer {
 }
 
 /* END WINNER MONTH LABEL */
+
+/* =========================================================
+   PIXEL PICK — FOOTER SOCIAL MEDIA LINKS
+   ========================================================= */
+
+.footer-social {
+  margin: 25px 0 30px;
+  text-align: center;
+}
+
+.footer-social h3 {
+  color: #f5b942;
+  font-size: 13px;
+  letter-spacing: 2px;
+  margin-bottom: 16px;
+}
+
+.footer-social-links {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+}
+
+.footer-social-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 115px;
+  padding: 11px 20px;
+  color: #f5b942;
+  background: rgba(245, 185, 66, 0.08);
+  border: 1px solid rgba(245, 185, 66, 0.4);
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.footer-social-links a:hover {
+  color: #101014;
+  background: #f5b942;
+  border-color: #f5b942;
+  transform: translateY(-3px);
+}
+
+@media (max-width: 600px) {
+  .footer-social-links {
+    gap: 12px;
+  }
+
+  .footer-social-links a {
+    min-width: 110px;
+    padding: 10px 14px;
+  }
+}
