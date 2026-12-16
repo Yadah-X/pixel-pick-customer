@@ -1440,8 +1440,6 @@ function renderPersonalDetails(user) {
     return;
   }
 
-  panel.classList.remove('hidden');
-
   const metadata = user.user_metadata || {};
 
   // Registered name and surname are always read-only.
