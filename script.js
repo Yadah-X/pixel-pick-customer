@@ -1069,7 +1069,11 @@ async function openAccount() {
 
         window.location.hash = 'accountArea';
            // Show Personal Details when Account Settings is clicked.
-  element('personalDetailsPanel')?.classList.remove('hidden');
+  const personalDetailsPanel = element('personalDetailsPanel');
+
+if (personalDetailsPanel) {
+  personalDetailsPanel.classList.toggle('hidden');
+}
 
         accountSection.scrollIntoView({
           behavior: 'smooth',
