@@ -5116,12 +5116,6 @@ element('shareReferralLinkButton')
    ACCOUNT BUTTONS
    ========================================================= */
 
-element('accountHeaderButton')
-  ?.addEventListener('click', () => {
-    closeNavigationMenu();
-    openAccount();
-  });
-
 element('accountSectionButton')
   ?.addEventListener('click', () => {
     closeNavigationMenu();
