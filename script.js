@@ -1068,6 +1068,8 @@ async function openAccount() {
         accountSection.classList.remove('page-hidden');
 
         window.location.hash = 'accountArea';
+           // Show Personal Details when Account Settings is clicked.
+  element('personalDetailsPanel')?.classList.remove('hidden');
 
         accountSection.scrollIntoView({
           behavior: 'smooth',
