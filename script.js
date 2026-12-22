@@ -3336,7 +3336,7 @@ function startGameplayCountdown() {
       clearGameCountdown();
 
       setGameStatus(
-        'Your 30-minute challenge period has expired. This attempt can no longer be continued.'
+        'Your 15-minute challenge period has expired. This attempt can no longer be continued.'
       );
 
       const optionsHost = gameElement('gameAnswerOptions');
