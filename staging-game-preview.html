@@ -10,6 +10,515 @@
     * {
       box-sizing: border-box;
     }
+
+    body {
+      margin: 0;
+      padding: 24px 16px;
+      background: #f5f6fa;
+      color: #202334;
+      font-family: Arial, sans-serif;
+    }
+
+    .preview-container {
+      max-width: 850px;
+      margin: 0 auto;
+    }
+
+    .preview-header {
+      margin-bottom: 24px;
+      text-align: center;
+    }
+
+    .preview-header h1 {
+      margin-bottom: 8px;
+    }
+
+    .staging-warning {
+      padding: 12px;
+      margin-bottom: 20px;
+      border: 1px solid #e3b341;
+      border-radius: 8px;
+      background: #fff8df;
+      color: #735500;
+      text-align: center;
+      font-weight: bold;
+    }
+
+    .preview-panel {
+      padding: 22px;
+      border-radius: 14px;
+      background: white;
+      box-shadow: 0 3px 15px rgba(0,0,0,.07);
+    }
+
+    .preview-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin: 20px 0;
+    }
+
+    button {
+      padding: 12px 18px;
+      border: 0;
+      border-radius: 8px;
+      background: #242b55;
+      color: white;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: .4;
+      cursor: not-allowed;
+    }
+
+    .game-task-number {
+      color: #5965a8;
+      font-weight: bold;
+    }
+
+    .game-object-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+      margin: 20px 0;
+    }
+
+    .game-object-tile {
+      min-width: 0;
+      padding: 9px 3px;
+      border: 1px solid #e5e7ef;
+      border-radius: 8px;
+      background: #fafbff;
+      text-align: center;
+    }
+
+    .game-object-icon {
+      display: block;
+      margin-bottom: 5px;
+      font-size: 25px;
+    }
+
+    .game-object-caption {
+      display: block;
+      font-size: 10px;
+      overflow-wrap: anywhere;
+    }
+
+    .game-answer-options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    .game-answer-button {
+      border: 1px solid #dce0ed;
+      background: white;
+      color: #242b55;
+      text-align: left;
+    }
+
+    .game-answer-button:disabled {
+      opacity: 1;
+      cursor: default;
+    }
+
+    .status {
+      margin: 16px 0;
+      padding: 12px;
+      border-radius: 8px;
+      background: #eef1fa;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    @media (max-width: 480px) {
+      .preview-panel {
+        padding: 14px;
+      }
+
+      .game-object-grid {
+        gap: 4px;
+      }
+
+      .game-object-tile {
+        padding: 7px 1px;
+      }
+
+      .game-object-icon {
+        font-size: 19px;
+      }
+
+      .game-object-caption {
+        font-size: 8px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="preview-container">
+
+    <header class="preview-header">
+      <h1>Pixel Pick</h1>
+      <p>Competition Gameplay Preview</p>
+    </header>
+
+    <div class="staging-warning">
+      STAGING TEST ONLY — NO LIVE PAYMENTS OR ANSWER SUBMISSIONS
+    </div>
+
+    <section class="preview-panel">
+
+      <div id="loginPanel">
+        <h2>STAGING Test Login</h2>
+        <p>Sign in using your STAGING test account.</p>
+
+        <label for="email">Email address</label>
+        <input id="email" type="email" autocomplete="username">
+
+        <br><br>
+
+        <label for="password">Password</label>
+        <input id="password" type="password"
+          autocomplete="current-password">
+
+        <br><br>
+
+        <button id="loginButton" type="button">
+          Sign in to STAGING
+        </button>
+      </div>
+
+      <div id="gamePanel" class="hidden">
+        <h2 id="competitionName">Loading competition...</h2>
+
+        <p id="gameProgressText"></p>
+
+        <div id="gameTaskCard">
+          <p id="gameTaskNumber" class="game-task-number"></p>
+
+          <h3 id="gameInstruction"></h3>
+
+          <div id="gameObjectGrid" class="game-object-grid"></div>
+
+          <p id="gameAnswerFeedback"></p>
+
+          <h3>Choose your answer</h3>
+
+          <div id="gameAnswerOptions" class="game-answer-options"></div>
+        </div>
+
+        <div class="preview-controls">
+          <button id="previousButton" type="button">
+            Previous
+          </button>
+
+          <span id="questionPosition"></span>
+
+          <button id="nextButton" type="button">
+            Next
+          </button>
+        </div>
+      </div>
+
+      <div id="status" class="status">
+        Please sign in with your STAGING test account.
+      </div>
+
+    </section>
+  </main>
+
+  <!-- Supabase library -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <!-- STAGING preview connection and gameplay -->
+  <script>
+    const STAGING_URL =
+      'https://ifpmcdwhddalbrtiehfn.supabase.co';
+
+    const STAGING_KEY =
+      'sb_publishable_WuCMOVf496Zez1LlmQbhmA_amX72p4m';
+
+    const COMPETITION_ID =
+      '0513e769-e51e-4225-bddc-dac157e00c49';
+
+    const supabaseClient =
+      window.supabase.createClient(STAGING_URL, STAGING_KEY);
+
+    const GAME_OBJECT_ICONS = {
+      sneaker: '👟',
+      shoe: '👟',
+      cap: '🧢',
+      ball: '⚽',
+      watch: '⌚',
+      bag: '👜',
+      sunglasses: '🕶️',
+      hat: '🎩',
+      backpack: '🎒',
+      headphones: '🎧'
+    };
+
+    const GAME_COLOUR_NAMES = {
+      red: 'Red',
+      blue: 'Blue',
+      green: 'Green',
+      yellow: 'Yellow',
+      black: 'Black',
+      purple: 'Purple',
+      white: 'White'
+    };
+
+    let previewTasks = [];
+    let currentTaskIndex = 0;
+
+    const statusBox = document.getElementById('status');
+
+    function setStatus(message) {
+      statusBox.textContent = message;
+    }
+
+    function normaliseOptions(options) {
+      if (!Array.isArray(options)) return [];
+
+      return options.map((option, index) => {
+        if (
+          typeof option === 'string' ||
+          typeof option === 'number'
+        ) {
+          return {
+            key: ['A', 'B', 'C', 'D'][index],
+            label: String(option)
+          };
+        }
+
+        return {
+          key: String(
+            option.key ||
+            option.answer_key ||
+            option.id ||
+            option.label ||
+            ['A', 'B', 'C', 'D'][index]
+          ).toUpperCase(),
+
+          label: String(
+            option.text ??
+            option.value ??
+            option.answer ??
+            option.label ??
+            option.key ??
+            ''
+          )
+        };
+      }).filter(option => option.key && option.label);
+    }
+
+    function renderPreviewTask() {
+      const task = previewTasks[currentTaskIndex];
+
+      if (!task) return;
+
+      const data = task.puzzle_data || {};
+
+      document.getElementById('gameProgressText').textContent =
+        `Task ${currentTaskIndex + 1} of ${previewTasks.length}`;
+
+      document.getElementById('questionPosition').textContent =
+        `${currentTaskIndex + 1} / ${previewTasks.length}`;
+
+      document.getElementById('gameTaskNumber').textContent =
+        `TASK ${task.task_number}`;
+
+      document.getElementById('gameInstruction').textContent =
+        task.instruction || data.question || '';
+
+      document.getElementById('gameAnswerFeedback').textContent = '';
+
+      const gridHost =
+        document.getElementById('gameObjectGrid');
+
+      gridHost.replaceChildren();
+
+      (data.grid || []).forEach(item => {
+        const colour =
+          String(item.colour || item.color || 'grey').toLowerCase();
+
+        const object =
+          String(item.object || 'item').toLowerCase();
+
+        const tile = document.createElement('div');
+        tile.className = 'game-object-tile';
+        tile.dataset.colour = colour;
+
+        const icon = document.createElement('span');
+        icon.className = 'game-object-icon';
+        icon.textContent = GAME_OBJECT_ICONS[object] || '◆';
+
+        const caption = document.createElement('span');
+        caption.className = 'game-object-caption';
+        caption.textContent =
+          `${GAME_COLOUR_NAMES[colour] || colour} ${object}`;
+
+        tile.append(icon, caption);
+        gridHost.appendChild(tile);
+      });
+
+      const optionsHost =
+        document.getElementById('gameAnswerOptions');
+
+      optionsHost.replaceChildren();
+
+      normaliseOptions(data.options).forEach(option => {
+        const button = document.createElement('button');
+
+        button.type = 'button';
+        button.className = 'game-answer-button';
+        button.textContent = `${option.key}. ${option.label}`;
+
+        // Preview only: no answer submission is permitted.
+        button.disabled = true;
+
+        optionsHost.appendChild(button);
+      });
+
+      document.getElementById('previousButton').disabled =
+        currentTaskIndex === 0;
+
+      document.getElementById('nextButton').disabled =
+        currentTaskIndex === previewTasks.length - 1;
+    }
+
+    document.getElementById('previousButton').addEventListener(
+      'click',
+      () => {
+        if (currentTaskIndex > 0) {
+          currentTaskIndex--;
+          renderPreviewTask();
+        }
+      }
+    );
+
+    document.getElementById('nextButton').addEventListener(
+      'click',
+      () => {
+        if (currentTaskIndex < previewTasks.length - 1) {
+          currentTaskIndex++;
+          renderPreviewTask();
+        }
+      }
+    );
+
+    document.getElementById('loginButton').addEventListener(
+      'click',
+      async () => {
+        const email =
+          document.getElementById('email').value.trim();
+
+        const password =
+          document.getElementById('password').value;
+
+        if (!email || !password) {
+          setStatus('Please enter your STAGING test login details.');
+          return;
+        }
+
+        const loginButton =
+          document.getElementById('loginButton');
+
+        loginButton.disabled = true;
+        setStatus('Signing in to STAGING...');
+
+        try {
+          const { data: loginData, error: loginError } =
+            await supabaseClient.auth.signInWithPassword({
+              email,
+              password
+            });
+
+          if (loginError) throw loginError;
+
+          const accessToken = loginData.session.access_token;
+
+          setStatus('Loading your STAGING questions...');
+
+          const response = await fetch(
+            `${STAGING_URL}/functions/v1/start-competition-attempt`,
+            {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                'apikey': STAGING_KEY,
+                'Authorization': `Bearer ${accessToken}`
+              },
+              body: JSON.stringify({
+                competition_id: COMPETITION_ID
+              })
+            }
+          );
+
+          const result = await response.json();
+
+          if (!response.ok || !result.ok) {
+            throw new Error(
+              result.message || 'Could not load the STAGING attempt.'
+            );
+          }
+
+          if (
+            !Array.isArray(result.tasks) ||
+            result.tasks.length !== 10
+          ) {
+            throw new Error(
+              'The STAGING attempt did not return exactly 10 questions.'
+            );
+          }
+
+          previewTasks = result.tasks;
+          currentTaskIndex = 0;
+
+          document.getElementById('competitionName').textContent =
+            result.competition.name;
+
+          document.getElementById('loginPanel').classList.add('hidden');
+          document.getElementById('gamePanel').classList.remove('hidden');
+
+          renderPreviewTask();
+
+          setStatus(
+            'STAGING questions loaded successfully. ' +
+            'Preview mode only: answers and payments are disabled.'
+          );
+
+        } catch (error) {
+          console.error('STAGING preview error:', error);
+          setStatus(`STAGING preview error: ${error.message}`);
+          loginButton.disabled = false;
+        }
+      }
+    );
+  </script>
+
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pixel Pick - STAGING Game Preview</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
   
 const GAME_OBJECT_ICONS = {
   sneaker: '👟',
