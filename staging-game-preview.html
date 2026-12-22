@@ -11,6 +11,268 @@
       box-sizing: border-box;
     }
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    
+<script>
+const STAGING_URL =
+  'https://ifpmcdwhddalbrtiehfn.supabase.co';
+
+const STAGING_KEY =
+  'sb_publishable_WuCMOVf496Zez1LlmQbhmA_amX72p4m';
+
+const COMPETITION_ID =
+  '0513e769-e51e-4225-bddc-dac157e00c49';
+
+const supabaseClient =
+  window.supabase.createClient(STAGING_URL, STAGING_KEY);
+
+const GAME_OBJECT_ICONS = {
+  sneaker: '👟',
+  shoe: '👟',
+  cap: '🧢',
+  ball: '⚽',
+  watch: '⌚',
+  bag: '👜',
+  sunglasses: '🕶️',
+  hat: '🎩',
+  backpack: '🎒',
+  headphones: '🎧'
+};
+
+const GAME_COLOUR_NAMES = {
+  red: 'Red',
+  blue: 'Blue',
+  green: 'Green',
+  yellow: 'Yellow',
+  black: 'Black',
+  purple: 'Purple',
+  white: 'White'
+};
+
+let previewTasks = [];
+let currentTaskIndex = 0;
+
+const statusBox = document.getElementById('status');
+
+function setStatus(message) {
+  statusBox.textContent = message;
+}
+
+function normaliseOptions(options) {
+  if (!Array.isArray(options)) return [];
+
+  return options.map((option, index) => {
+    if (typeof option === 'string' ||
+        typeof option === 'number') {
+      return {
+        key: ['A', 'B', 'C', 'D'][index],
+        label: String(option)
+      };
+    }
+
+    return {
+      key: String(
+        option.key ||
+        option.answer_key ||
+        option.id ||
+        option.label ||
+        ['A', 'B', 'C', 'D'][index]
+      ).toUpperCase(),
+
+      label: String(
+        option.text ??
+        option.value ??
+        option.answer ??
+        option.label ??
+        option.key ??
+        ''
+      )
+    };
+  }).filter(option => option.key && option.label);
+}
+
+function renderPreviewTask() {
+  const task = previewTasks[currentTaskIndex];
+
+  if (!task) return;
+
+  const data = task.puzzle_data || {};
+
+  document.getElementById('gameProgressText').textContent =
+    `Task ${currentTaskIndex + 1} of ${previewTasks.length}`;
+
+  document.getElementById('questionPosition').textContent =
+    `${currentTaskIndex + 1} / ${previewTasks.length}`;
+
+  document.getElementById('gameTaskNumber').textContent =
+    `TASK ${task.task_number}`;
+
+  document.getElementById('gameInstruction').textContent =
+    task.instruction || data.question || '';
+
+  document.getElementById('gameAnswerFeedback').textContent = '';
+
+  const gridHost =
+    document.getElementById('gameObjectGrid');
+
+  gridHost.replaceChildren();
+
+  (data.grid || []).forEach(item => {
+    const colour =
+      String(item.colour || item.color || 'grey').toLowerCase();
+
+    const object =
+      String(item.object || 'item').toLowerCase();
+
+    const tile = document.createElement('div');
+    tile.className = 'game-object-tile';
+    tile.dataset.colour = colour;
+
+    const icon = document.createElement('span');
+    icon.className = 'game-object-icon';
+    icon.textContent = GAME_OBJECT_ICONS[object] || '◆';
+
+    const caption = document.createElement('span');
+    caption.className = 'game-object-caption';
+    caption.textContent =
+      `${GAME_COLOUR_NAMES[colour] || colour} ${object}`;
+
+    tile.append(icon, caption);
+    gridHost.appendChild(tile);
+  });
+
+  const optionsHost =
+    document.getElementById('gameAnswerOptions');
+
+  optionsHost.replaceChildren();
+
+  normaliseOptions(data.options).forEach(option => {
+    const button = document.createElement('button');
+
+    button.type = 'button';
+    button.className = 'game-answer-button';
+    button.textContent = `${option.key}. ${option.label}`;
+
+    // Preview only: no answer submission is permitted.
+    button.disabled = true;
+
+    optionsHost.appendChild(button);
+  });
+
+  document.getElementById('previousButton').disabled =
+    currentTaskIndex === 0;
+
+  document.getElementById('nextButton').disabled =
+    currentTaskIndex === previewTasks.length - 1;
+}
+
+document.getElementById('previousButton').addEventListener(
+  'click',
+  () => {
+    if (currentTaskIndex > 0) {
+      currentTaskIndex--;
+      renderPreviewTask();
+    }
+  }
+);
+
+document.getElementById('nextButton').addEventListener(
+  'click',
+  () => {
+    if (currentTaskIndex < previewTasks.length - 1) {
+      currentTaskIndex++;
+      renderPreviewTask();
+    }
+  }
+);
+
+document.getElementById('loginButton').addEventListener(
+  'click',
+  async () => {
+    const email =
+      document.getElementById('email').value.trim();
+
+    const password =
+      document.getElementById('password').value;
+
+    if (!email || !password) {
+      setStatus('Please enter your STAGING test login details.');
+      return;
+    }
+
+    const loginButton =
+      document.getElementById('loginButton');
+
+    loginButton.disabled = true;
+    setStatus('Signing in to STAGING...');
+
+    try {
+      const { data: loginData, error: loginError } =
+        await supabaseClient.auth.signInWithPassword({
+          email,
+          password
+        });
+
+      if (loginError) throw loginError;
+
+      const accessToken = loginData.session.access_token;
+
+      setStatus('Loading your STAGING questions...');
+
+      const response = await fetch(
+        `${STAGING_URL}/functions/v1/start-competition-attempt`,
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'apikey': STAGING_KEY,
+            'Authorization': `Bearer ${accessToken}`
+          },
+          body: JSON.stringify({
+            competition_id: COMPETITION_ID
+          })
+        }
+      );
+
+      const result = await response.json();
+
+      if (!response.ok || !result.ok) {
+        throw new Error(
+          result.message || 'Could not load the STAGING attempt.'
+        );
+      }
+
+      if (!Array.isArray(result.tasks) ||
+          result.tasks.length !== 10) {
+        throw new Error(
+          'The STAGING attempt did not return exactly 10 questions.'
+        );
+      }
+
+      previewTasks = result.tasks;
+      currentTaskIndex = 0;
+
+      document.getElementById('competitionName').textContent =
+        result.competition.name;
+
+      document.getElementById('loginPanel').classList.add('hidden');
+      document.getElementById('gamePanel').classList.remove('hidden');
+
+      renderPreviewTask();
+
+      setStatus(
+        'STAGING questions loaded successfully. ' +
+        'Preview mode only: answers and payments are disabled.'
+      );
+
+    } catch (error) {
+      console.error('STAGING preview error:', error);
+      setStatus(`STAGING preview error: ${error.message}`);
+      loginButton.disabled = false;
+    }
+  }
+);
+</script>
+
     body {
       margin: 0;
       padding: 24px 16px;
