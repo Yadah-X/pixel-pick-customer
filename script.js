@@ -3544,7 +3544,7 @@ async function startCompetitionGame(
   setHidden('gameCompletePanel', true);
   setHidden('gamePaymentPanel', true);
 
-  setText('gameTimerText', '30:00 remaining');
+  setText('gameTimerText', '15:00 remaining');
 
   const payButton = gameElement('gamePayButton');
 
