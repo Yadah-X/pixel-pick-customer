@@ -3651,6 +3651,9 @@ if (
     // Start checkout before revealing the policy panel to avoid a brief
     // flash of the Terms and Conditions page for already-accepted policies.
     if (result.policy_accepted === true) {
+      // The policy panel normally starts the payment countdown.
+      // Start it directly here because the panel is intentionally skipped.
+      startPaymentCountdown();
       await beginBankTransferPayment(true, true);
     } else {
       // Policies have not been accepted for this exact entry/attempt.
