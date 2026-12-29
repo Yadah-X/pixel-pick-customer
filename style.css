@@ -1199,6 +1199,23 @@ footer {
    FNB BANK TRANSFER INSTRUCTIONS
    ========================================================= */
 
+.bank-transfer-pending-warning {
+  display: block;
+  margin: 16px 0;
+  padding: 16px 18px;
+  background: #FFF3D6;
+  border: 1px solid #F0B44D;
+  border-left: 5px solid #D97706;
+  border-radius: 10px;
+  color: #78350F;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.bank-transfer-pending-warning.hidden {
+  display: none;
+}
+
 .bank-transfer-instructions {
   margin-top: 20px;
   padding: 20px;
