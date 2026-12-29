@@ -4599,7 +4599,7 @@ const orderResult = await callEdgeFunction(
 gameElement('gamePayButton')
   ?.addEventListener('click', beginGamePayment);
 gameElement('gameBankTransferButton')
-  ?.addEventListener('click', beginBankTransferPayment);
+  ?.addEventListener('click', () => beginBankTransferPayment());
 gameElement('bankCheckoutBackButton')
   ?.addEventListener('click', () => {
     gameElement('bankTransferCheckoutPage')
