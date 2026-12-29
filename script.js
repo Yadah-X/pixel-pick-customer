@@ -4614,19 +4614,18 @@ gameElement('bankCheckoutBackButton')
 
     // Do not call closeCompetitionGame() here: that function stops
     // bank-transfer status checks and clears the active attempt state.
-    const competitionsLink = document.querySelector(
-      'a[data-page="competitions"]'
-    );
-
-    if (competitionsLink) {
-      competitionsLink.click();
+    // Use the page router directly instead of simulating a click on a
+    // navigation link that may be hidden inside the menu.
+    if (typeof window.pixelPickShowPage === 'function') {
+      window.pixelPickShowPage('competitions');
     } else {
-      // Safe fallback if the navigation link is unavailable.
+      // Defensive fallback if page navigation has not initialized.
       window.location.hash = '#competitions';
+      document.querySelectorAll('main > [id]').forEach((page) => {
+        page.classList.add('page-hidden');
+      });
       document.getElementById('competitions')
         ?.classList.remove('page-hidden');
-      document.getElementById('home')
-        ?.classList.add('page-hidden');
     }
   });
 
@@ -5263,6 +5262,10 @@ function setupPageNavigation() {
       behavior: 'smooth'
     });
   }
+
+  // Expose the same router for navigation actions outside this function,
+  // including the bank-transfer checkout return button.
+  window.pixelPickShowPage = showPage;
 
   // Navigation menu links.
   document.querySelectorAll('a[data-page]').forEach((link) => {
