@@ -2518,10 +2518,7 @@ element('accountForm')?.addEventListener(
 
 gamePaymentBusy = false;
 
-// Restart the inactivity timer after returning from legacy payment provider.
-scheduleIdleLogout();
-
-// Restart the inactivity timer after returning from legacy payment provider.
+// Re-evaluate the inactivity timer after registration.
 scheduleIdleLogout();
 
         if (data.session) {
@@ -3908,7 +3905,7 @@ async function submitGameAnswer(
       activeGameMode === 'referral' &&
       activeGameCompletedTaskIds.length === 10
     ) {
-      // Do not send a referral customer to legacy payment provider.
+      // Do not send a referral customer to paid checkout.
       // Their answers remain saved, but redemption
       // has not been confirmed.
       setHidden('gameTaskCard', true);
@@ -3982,7 +3979,7 @@ function startPaymentCountdown() {
           'Your payment window has expired.';
       });
 
-        if (bankTransferButton) bankTransferButton.disabled = true;
+      if (bankTransferButton) bankTransferButton.disabled = true;
 
       setText(
         'bankCheckoutStatus',
