@@ -2,7 +2,7 @@
 /* =========================================================
    PIXEL PICK — CUSTOMER WEBSITE
    Accounts, personal details, navigation, competitions,
-   ten-task visual game, Sandbox PayFast checkout,
+   ten-question visual game, bank-transfer checkout,
    account history, referrals and customer support.
    ========================================================= */
 
@@ -17,12 +17,6 @@ const TURNSTILE_SITE_KEY = '0x4AAAAAAF-RWWgVowvnilq4';
 let turnstileWidgetId = null;
 let turnstileToken = '';
 let turnstileScriptPromise = null;
-const VERIFY_CHALLENGE_URL =
-  `${SUPABASE_URL}/functions/v1/verify-skill-challenge`;
-
-const CREATE_PAYMENT_ORDER_URL =
-  `${SUPABASE_URL}/functions/v1/create-payment-order`;
-
 const CREATE_BANK_TRANSFER_ORDER_URL =
   `${SUPABASE_URL}/functions/v1/create-bank-transfer-order`;
 
@@ -50,7 +44,6 @@ const supabaseClient = window.supabase.createClient(
   SUPABASE_PUBLISHABLE_KEY
 );
 
-const modal = document.getElementById('modal');
 const accountModal = document.getElementById('accountModal');
 
 let accountMode = 'signin';
@@ -82,10 +75,6 @@ let idleLogoutSessionActive = false;
 let accountPauseHandling = false;
 
 let allCompetitions = [];
-let selectedCompetitionId = null;
-let selectedCompetitionName = 'Competition';
-let activeChallengeId = null;
-let challengeBusy = false;
 
 /* =========================================================
    GENERAL HELPERS
@@ -141,11 +130,6 @@ function formatRand(cents) {
 
 function showAccountMessage(message) {
   setText('accountMessage', message);
-}
-
-function setChallengeMessage(message) {
-  setText('challengeMessage', message);
-  setText('competitionMessage', message);
 }
 
 async function getAccessToken() {
@@ -362,7 +346,7 @@ captureReferralCodeFromUrl();
    AUTOMATIC LOGOUT AFTER 15 MINUTES
    ========================================================= */
 
-function getPayFastCheckoutExpiryTime() {
+function getActiveCheckoutExpiryTime() {
   const startedAt = Number(
     localStorage.getItem(CHECKOUT_STORAGE_KEY)
   );
@@ -385,8 +369,8 @@ function getPayFastCheckoutExpiryTime() {
   return expiryTime;
 }
 
-function isPayFastCheckoutInProgress() {
-  return getPayFastCheckoutExpiryTime() !== null;
+function isActiveCheckoutInProgress() {
+  return getActiveCheckoutExpiryTime() !== null;
 }
 
 function getLastActivityTime() {
@@ -443,11 +427,11 @@ function scheduleIdleLogout() {
   const elapsed = now - lastActivityAt;
   const idleRemaining = IDLE_TIMEOUT_MS - elapsed;
 
-  const checkoutExpiry = getPayFastCheckoutExpiryTime();
+  const checkoutExpiry = getActiveCheckoutExpiryTime();
 
     let delay = Math.max(idleRemaining, 0);
 
-  // Keep the session protected until PayFast checkout expires.
+  // Keep the session protected until active checkout expires.
   if (checkoutExpiry !== null) {
     delay = Math.max(checkoutExpiry - now, 0);
   }
@@ -464,8 +448,8 @@ async function checkIdleLogout() {
   if (!idleLogoutSessionActive) return;
   if (idleLogoutInProgress) return;
 
-  // Keep checking while PayFast checkout protection is active.
-  if (isPayFastCheckoutInProgress()) {
+  // Keep checking while active checkout protection is active.
+  if (isActiveCheckoutInProgress()) {
     scheduleIdleLogout();
     return;
   }
@@ -541,7 +525,7 @@ function setupInactivityLogout() {
       () => {
   if (!idleLogoutSessionActive) return;
   if (idleLogoutInProgress) return;
-  if (isPayFastCheckoutInProgress()) return;
+  if (isActiveCheckoutInProgress()) return;
 
   saveActivityTime();
 },
@@ -2534,10 +2518,10 @@ element('accountForm')?.addEventListener(
 
 gamePaymentBusy = false;
 
-// Restart the inactivity timer after returning from PayFast.
+// Restart the inactivity timer after returning from legacy payment provider.
 scheduleIdleLogout();
 
-// Restart the inactivity timer after returning from PayFast.
+// Restart the inactivity timer after returning from legacy payment provider.
 scheduleIdleLogout();
 
         if (data.session) {
@@ -3085,13 +3069,6 @@ scheduleIdleLogout();
   activeReferralRewardId = null;
   activeReferralRewardRedeemed = false;
 
-  const payButton = gameElement('gamePayButton');
-
-  if (payButton) {
-    payButton.disabled = false;
-    payButton.textContent = 'Checkout';
-  }
-
   // Allow the customer to try again if their reward is still available.
   updateReferralClaimButton();
 
@@ -3546,13 +3523,6 @@ async function startCompetitionGame(
 
   setText('gameTimerText', '15:00 remaining');
 
-  const payButton = gameElement('gamePayButton');
-
-  if (payButton) {
-    payButton.disabled = false;
-    payButton.textContent = 'Checkout';
-  }
-
   setGameStatus(
     'Loading your saved competition attempt…'
   );
@@ -3938,7 +3908,7 @@ async function submitGameAnswer(
       activeGameMode === 'referral' &&
       activeGameCompletedTaskIds.length === 10
     ) {
-      // Do not send a referral customer to PayFast.
+      // Do not send a referral customer to legacy payment provider.
       // Their answers remain saved, but redemption
       // has not been confirmed.
       setHidden('gameTaskCard', true);
@@ -3975,9 +3945,6 @@ function startPaymentCountdown() {
     gameElement('bankCheckoutTimerText')
   ].filter(Boolean);
 
-  const payButton =
-    gameElement('gamePayButton');
-
   const bankTransferButton =
     gameElement('gameBankTransferButton');
 
@@ -3987,7 +3954,6 @@ function startPaymentCountdown() {
         'Payment deadline could not be loaded. Please reopen the competition.';
     });
 
-    if (payButton) payButton.disabled = true;
     if (bankTransferButton) bankTransferButton.disabled = true;
 
     return;
@@ -4002,7 +3968,6 @@ function startPaymentCountdown() {
       node.textContent = 'Payment deadline unavailable.';
     });
 
-    if (payButton) payButton.disabled = true;
     if (bankTransferButton) bankTransferButton.disabled = true;
 
     return;
@@ -4017,8 +3982,7 @@ function startPaymentCountdown() {
           'Your payment window has expired.';
       });
 
-      if (payButton) payButton.disabled = true;
-      if (bankTransferButton) bankTransferButton.disabled = true;
+        if (bankTransferButton) bankTransferButton.disabled = true;
 
       setText(
         'bankCheckoutStatus',
@@ -4054,10 +4018,6 @@ function startPaymentCountdown() {
     timerNodes.forEach((node) => {
       node.textContent = displayTime;
     });
-
-    if (payButton) {
-      payButton.disabled = gamePaymentBusy;
-    }
 
     if (bankTransferButton) {
       bankTransferButton.disabled = gamePaymentBusy;
@@ -4455,157 +4415,6 @@ function startBankTransferStatusChecks(orderId) {
     checkBankTransferStatus(orderId);
   }, 5000);
 }
-/* =========================================================
-   PAYFAST SANDBOX CHECKOUT
-   ========================================================= */
-
-async function beginGamePayment() {
-  if (gamePaymentBusy) return;
-
-  // Require policy acceptance before preparing PayFast checkout.
-  const policyCheckbox = gameElement('checkoutPolicyAccepted');
-  const policyMessage = gameElement('checkoutPolicyMessage');
-
-  if (!policyCheckbox || !policyCheckbox.checked) {
-
-    if (policyMessage) {
-      policyMessage.textContent =
-        'Please tick the box to confirm that you have read and accepted the Terms and Conditions and Refund Policy before continuing to payment.';
-    }
-
-    policyCheckbox?.focus();
-    return;
-  }
-
-  if (policyMessage) {
-    policyMessage.textContent = '';
-  }
-
-  if (!activeGameEntryId || !activeGameAttempt?.id) {
-    setGameStatus(
-      'Your saved entry details are missing. Please reopen the competition.'
-    );
-    return;
-  }
-
-  if (!activeGameNeedsPayment) {
-    setGameStatus(
-      'This entry does not require another payment.'
-    );
-    return;
-  }
-
-  const deadline = new Date(
-    activeGameAttempt.payment_expires_at || ''
-  ).getTime();
-
-  if (
-    !Number.isFinite(deadline) ||
-    deadline <= Date.now()
-  ) {
-    setGameStatus(
-      'Your payment window has expired. This attempt cannot be paid.'
-    );
-
-    return;
-  }
-
-  gamePaymentBusy = true;
-
-  const payButton = gameElement('gamePayButton');
-
-  if (payButton) {
-    payButton.disabled = true;
-    payButton.textContent =
-      'Preparing secure checkout…';
-  }
-
-  setGameStatus(
-    'Preparing your PayFast Sandbox checkout…'
-  );
-
-  setText(
-    'gamePaymentMessage',
-    'Connecting to PayFast Sandbox…'
-  );
-
-  try {
-    
-const orderResult = await callEdgeFunction(
-  CREATE_PAYMENT_ORDER_URL,
-  {
-    entry_id: activeGameEntryId,
-    attempt_id: activeGameAttempt.id,
-    policy_accepted: true
-  }
-);
-
-    if (
-      !orderResult.ok ||
-      !orderResult.checkout?.url ||
-      !orderResult.checkout?.fields ||
-      orderResult.sandbox !== true
-    ) {
-      throw new Error(
-        'Sandbox checkout was not confirmed as ready. No payment was submitted.'
-      );
-    }
-
-    const form = document.createElement('form');
-
-    form.method = 'POST';
-    form.action = orderResult.checkout.url;
-    form.acceptCharset = 'UTF-8';
-    form.style.display = 'none';
-
-    Object.entries(orderResult.checkout.fields).forEach(
-      ([name, value]) => {
-        const input = document.createElement('input');
-
-        input.type = 'hidden';
-        input.name = name;
-        input.value = String(value);
-
-        form.appendChild(input);
-      }
-    );
-
-    document.body.appendChild(form);
-
-    setText(
-      'gamePaymentMessage',
-      'Redirecting to PayFast Sandbox…'
-    );
-
-    form.submit();
-
-  } catch (error) {
-    console.error(
-      'Could not create PayFast checkout:',
-      error
-    );
-
-    setGameStatus(
-      `${error.message || 'Could not prepare checkout.'} Your payment has not been confirmed.`
-    );
-
-    setText(
-      'gamePaymentMessage',
-      error.message ||
-      'Could not prepare checkout. Please try again.'
-    );
-
-    gamePaymentBusy = false;
-
-    if (payButton) {
-      payButton.disabled = false;
-      payButton.textContent = 'Checkout';
-    }
-  }
-}
-
-gameElement('gamePayButton')
-  ?.addEventListener('click', beginGamePayment);
 gameElement('gameBankTransferButton')
   ?.addEventListener('click', () => beginBankTransferPayment());
 gameElement('bankCheckoutBackButton')
@@ -4639,233 +4448,6 @@ gameElement('bankCheckoutBackButton')
 
 gameElement('gameCloseButton')
   ?.addEventListener('click', closeCompetitionGame);
-
-/* =========================================================
-   LEGACY X/Y SKILL CHALLENGE
-   Kept for the existing referral reward process.
-   It is not used for paid competition entries.
-   ========================================================= */
-
-function setChallengeBusy(busy) {
-  challengeBusy = busy;
-
-  const button = element('submitChallengeButton');
-
-  if (button) button.disabled = busy;
-   }
-
-async function openChallenge(
-  competitionId,
-  competitionName = 'Competition'
-) {
-  selectedCompetitionId = competitionId;
-  selectedCompetitionName =
-    competitionName || 'Competition';
-
-  activeChallengeId = null;
-
-  const { data, error } =
-    await supabaseClient.auth.getSession();
-
-  if (error || !data.session) {
-    openAccount();
-
-    showAccountMessage(
-      'Please sign in or register before starting a skill challenge.'
-    );
-
-    return;
-  }
-
-  setText(
-    'challengeTitle',
-    `Skill challenge: ${selectedCompetitionName}`
-  );
-
-  setChallengeMessage('Preparing your challenge…');
-
-  if (element('x')) element('x').value = '';
-  if (element('y')) element('y').value = '';
-
-  modal?.classList.remove('hidden');
-
-  const target = document.querySelector(
-    '#board .target'
-  );
-
-  if (target) {
-    target.style.left = '50%';
-    target.style.top = '50%';
-    target.style.transform =
-      'translate(-50%, -50%)';
-  }
-
-  try {
-    setChallengeBusy(true);
-
-    const result = await callEdgeFunction(
-      VERIFY_CHALLENGE_URL,
-      {
-        action: 'create',
-        competition_id: selectedCompetitionId
-      }
-    );
-
-    const challenge =
-      result.challenge || result;
-
-    if (
-      !challenge.id ||
-      !Number.isInteger(challenge.target_x) ||
-      !Number.isInteger(challenge.target_y)
-    ) {
-      throw new Error(
-        'The challenge service returned an invalid challenge.'
-      );
-    }
-
-    activeChallengeId = challenge.id;
-
-    if (target) {
-      target.style.left =
-        `${challenge.target_x}%`;
-
-      target.style.top =
-        `${challenge.target_y}%`;
-
-      target.style.transform =
-        'translate(-50%, -50%)';
-    }
-
-    setChallengeMessage(
-      'This older X/Y challenge is not used for paid competition entries. Please use the ten-task visual game for paid competitions.'
-    );
-
-  } catch (error) {
-    console.error(
-      'Could not create challenge:',
-      error
-    );
-
-    setText(
-      'challengeTitle',
-      'Could not start challenge'
-    );
-
-    setChallengeMessage(
-      error.message || 'Please try again.'
-    );
-
-  } finally {
-    setChallengeBusy(false);
-  }
-}
-
-function closeChallenge() {
-  modal?.classList.add('hidden');
-
-  activeChallengeId = null;
-  challengeBusy = false;
-}
-
-/*
- * The old X/Y payment flow is disabled.
- * Paid competitions must use the ten-task game first.
- */
-async function submitEntry() {
-  setChallengeMessage(
-    'The old X/Y checkout is no longer used for paid competitions. Please close this window and start the visual competition game.'
-  );
-}
-
-element('board')?.addEventListener(
-  'click',
-  (event) => {
-    const board = event.currentTarget;
-    const rect = board.getBoundingClientRect();
-
-    if (!rect.width || !rect.height) return;
-
-    const x = Math.max(
-      0,
-      Math.min(
-        100,
-        Math.round(
-          ((event.clientX - rect.left) / rect.width) * 100
-        )
-      )
-    );
-
-    const y = Math.max(
-      0,
-      Math.min(
-        100,
-        Math.round(
-          ((event.clientY - rect.top) / rect.height) * 100
-        )
-      )
-    );
-
-    if (element('x')) {
-      element('x').value = x;
-    }
-
-    if (element('y')) {
-      element('y').value = y;
-    }
-  }
-);
-
-/* =========================================================
-   PAYMENT RETURN MESSAGE
-   ========================================================= */
-
-(function handlePaymentReturn() {
-  const params =
-    new URLSearchParams(window.location.search);
-
-  const payment = params.get('payment');
-
-  if (!payment) return;
-
-  // PayFast has returned the customer to the website.
-  // Only the verified PayFast ITN confirms a payment.
-  localStorage.removeItem(CHECKOUT_STORAGE_KEY);
-
-gamePaymentBusy = false;
-
-// Restart the inactivity timer after returning from PayFast.
-scheduleIdleLogout();
-
-  if (payment === 'returned') {
-    setText(
-      'competitionMessage',
-      'You returned from PayFast. Your payment is not confirmed until Pixel Pick verifies it.'
-    );
-
-  } else if (payment === 'cancelled') {
-    setText(
-      'competitionMessage',
-      'Checkout was cancelled. Your entry is not confirmed. If your payment window is still open, you may continue checkout.'
-    );
-  }
-
-  params.delete('payment');
-  params.delete('order_id');
-
-  const query = params.toString();
-
-  const cleanUrl =
-    window.location.pathname +
-    (query ? `?${query}` : '') +
-    window.location.hash;
-
-  window.history.replaceState(
-    {},
-    document.title,
-    cleanUrl
-  );
-})();
 
 /* =========================================================
    CUSTOMER SUPPORT
