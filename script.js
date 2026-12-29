@@ -3828,7 +3828,7 @@ async function submitGameAnswer(
       SUBMIT_COMPETITION_ANSWER_URL,
       {
         attempt_id: activeGameAttempt.id,
-        task_id: task.id,
+        question_id: task.id,
         selected_answer_key: answerKey
       }
     );
