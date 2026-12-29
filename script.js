@@ -3644,17 +3644,22 @@ if (
       activeGameMode === 'competition';
   }
 
-  showGamePaymentPanel();
+  if (restoringPendingCheckout) {
+    showPendingCheckoutWarning();
 
- if (restoringPendingCheckout) {
-  showPendingCheckoutWarning();
-
-  // The server confirms policy acceptance for this exact entry/attempt.
-  // Only that trusted response may bypass the checkbox page.
-  if (result.policy_accepted === true) {
-    await beginBankTransferPayment(true, true);
+    // The server confirms policy acceptance for this exact entry/attempt.
+    // Start checkout before revealing the policy panel to avoid a brief
+    // flash of the Terms and Conditions page for already-accepted policies.
+    if (result.policy_accepted === true) {
+      await beginBankTransferPayment(true, true);
+    } else {
+      // Policies have not been accepted for this exact entry/attempt.
+      // Show the policy panel and require the customer to accept them.
+      showGamePaymentPanel();
+    }
+  } else {
+    showGamePaymentPanel();
   }
-}
 
   return;
 }
