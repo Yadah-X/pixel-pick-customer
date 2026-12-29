@@ -4602,14 +4602,31 @@ gameElement('gameBankTransferButton')
   ?.addEventListener('click', () => beginBankTransferPayment());
 gameElement('bankCheckoutBackButton')
   ?.addEventListener('click', () => {
+    // Return the customer to the competitions page.
+    // Keep the pending bank-transfer status checks running in the background.
     gameElement('bankTransferCheckoutPage')
       ?.classList.add('hidden');
 
-    const bankButton = gameElement('gameBankTransferButton');
+    gameElement('competitionGame')
+      ?.classList.add('hidden');
 
-    if (bankButton) {
-      bankButton.classList.remove('hidden');
-      bankButton.textContent = 'View Payment Page';
+    clearGameCountdown();
+
+    // Do not call closeCompetitionGame() here: that function stops
+    // bank-transfer status checks and clears the active attempt state.
+    const competitionsLink = document.querySelector(
+      'a[data-page="competitions"]'
+    );
+
+    if (competitionsLink) {
+      competitionsLink.click();
+    } else {
+      // Safe fallback if the navigation link is unavailable.
+      window.location.hash = '#competitions';
+      document.getElementById('competitions')
+        ?.classList.remove('page-hidden');
+      document.getElementById('home')
+        ?.classList.add('page-hidden');
     }
   });
 
