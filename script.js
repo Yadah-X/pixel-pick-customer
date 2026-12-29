@@ -3648,6 +3648,12 @@ if (
 
  if (restoringPendingCheckout) {
   showPendingCheckoutWarning();
+
+  // The server confirms policy acceptance for this exact entry/attempt.
+  // Only that trusted response may bypass the checkbox page.
+  if (result.policy_accepted === true) {
+    await beginBankTransferPayment(true, true);
+  }
 }
 
   return;
@@ -4062,7 +4068,7 @@ function startPaymentCountdown() {
    FNB BANK TRANSFER CHECKOUT
    ========================================================= */
 
-async function beginBankTransferPayment() {
+async function beginBankTransferPayment(policyAlreadyAccepted = false, isRestoredPendingCheckout = false) {
   if (gamePaymentBusy) return;
 
   const policyCheckbox =
@@ -4077,7 +4083,7 @@ async function beginBankTransferPayment() {
   const instructions =
     gameElement('bankTransferInstructions');
 
-  if (!policyCheckbox || !policyCheckbox.checked) {
+  if (!policyAlreadyAccepted && (!policyCheckbox || !policyCheckbox.checked)) {
     if (policyMessage) {
       policyMessage.textContent =
         'Please accept the Terms and Conditions and Refund Policy before continuing.';
@@ -4252,8 +4258,19 @@ async function beginBankTransferPayment() {
       new Date(order.expires_at).toLocaleString('en-ZA');
 
     instructions.classList.remove('hidden');
-     gameElement('bankTransferCheckoutPage')
-  ?.classList.remove('hidden');
+
+    const pendingWarning =
+      gameElement('bankTransferPendingWarning');
+
+    if (pendingWarning) {
+      pendingWarning.classList.toggle(
+        'hidden',
+        !isRestoredPendingCheckout
+      );
+    }
+
+    gameElement('bankTransferCheckoutPage')
+      ?.classList.remove('hidden');
 
     if (bankButton) {
       bankButton.classList.add('hidden');
@@ -4582,7 +4599,7 @@ const orderResult = await callEdgeFunction(
 gameElement('gamePayButton')
   ?.addEventListener('click', beginGamePayment);
 gameElement('gameBankTransferButton')
-  ?.addEventListener('click', beginBankTransferPayment);
+  ?.addEventListener('click', () => beginBankTransferPayment());
 gameElement('bankCheckoutBackButton')
   ?.addEventListener('click', () => {
     gameElement('bankTransferCheckoutPage')
